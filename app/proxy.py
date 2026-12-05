@@ -26,13 +26,15 @@ def is_github(host: str) -> bool:
     return any(host == s or host.endswith("." + s) for s in GITHUB_SUFFIXES)
 
 
-def _pipe(src: socket.socket, dst: socket.socket) -> None:
+def _pipe(src: socket.socket, dst: socket.socket) -> int:
+    total = 0
     try:
         while True:
             data = src.recv(CHUNK)
             if not data:
                 break
             dst.sendall(data)
+            total += len(data)
     except OSError:
         pass
     finally:
@@ -40,6 +42,7 @@ def _pipe(src: socket.socket, dst: socket.socket) -> None:
             dst.shutdown(socket.SHUT_WR)
         except OSError:
             pass
+    return total
 
 
 class ProxyServer:
@@ -91,6 +94,7 @@ class ProxyServer:
         changed = False
         for host in dns.DOMAINS:
             old = self.nodes.get(host, "")
+            dns.invalidate(host)
             new = dns.ip(host, exclude=old)
             if new and new != old:
                 self.nodes[host] = new
@@ -161,7 +165,10 @@ class ProxyServer:
                     client.sendall(b"HTTP/1.1 502 Bad Gateway\r\n\r\n")
                     return
                 client.sendall(b"HTTP/1.1 200 Connection Established\r\n\r\n")
-                self._relay(client, upstream)
+                transferred = self._relay(client, upstream)
+                if transferred == 0 and is_github(host):
+                    dns.invalidate(host)
+                    self.nodes.pop(host, None)
                 return
 
             parsed = urlsplit(target)
@@ -208,8 +215,9 @@ class ProxyServer:
                 self._clients.discard(client)
 
     @staticmethod
-    def _relay(a: socket.socket, b: socket.socket) -> None:
+    def _relay(a: socket.socket, b: socket.socket) -> int:
         thread = threading.Thread(target=_pipe, args=(a, b), daemon=True)
         thread.start()
-        _pipe(b, a)
+        transferred = _pipe(b, a)  # b → a 是服务端响应方向
         thread.join(timeout=5)
+        return transferred

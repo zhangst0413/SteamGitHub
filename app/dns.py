@@ -9,6 +9,7 @@ import socket
 import ssl
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import urlencode
@@ -17,14 +18,22 @@ from urllib.request import urlopen
 LOG = logging.getLogger("steamgithub")
 DOH = "https://doh.pub/dns-query"
 SSL = ssl.create_default_context()
-CONNECT_TIMEOUT = 0.8
+CONNECT_TIMEOUT = 2.0
 REQUEST_TIMEOUT = 3.0
 CACHE_LOCK = threading.Lock()
+VALIDATED: dict[str, tuple[str, float]] = {}
+VALID_TTL = 60.0
 GITHUB_IPS = (
+    "140.82.114.3",
+    "20.27.177.113",
+    "20.247.166.64",
     "140.82.112.3",
     "140.82.113.3",
     "140.82.116.3",
     "140.82.121.3",
+    "192.30.255.112",
+    "192.30.255.113",
+    "20.6.7.17",
 )
 FASTLY_IPS = (
     "185.199.108.153",
@@ -82,6 +91,11 @@ def save_node(domain: str, addr: str) -> None:
             LOG.debug("cache save failed: %s", exc)
 
 
+def invalidate(domain: str) -> None:
+    """节点切换前清除内存中的有效标记。"""
+    VALIDATED.pop(domain, None)
+
+
 def resolve(domain: str, typ: str) -> list[str]:
     """从 DoH 获取指定类型的全部 A/AAAA 记录。"""
     url = f"{DOH}?{urlencode({'name': domain, 'type': typ})}"
@@ -101,22 +115,10 @@ def system_ips(domain: str) -> list[str]:
 
 
 def reachable(addr: str, host: str) -> bool:
-    """快速验证：TCP 443 + TLS(SNI) 握手成功且证书匹配。"""
+    """完整检查：TCP + TLS(SNI) + HTTP 响应行都正常才算可用。"""
     try:
         with (
             socket.create_connection((addr, 443), timeout=CONNECT_TIMEOUT) as sock,
-            SSL.wrap_socket(sock, server_hostname=host),
-        ):
-            return True
-    except OSError:
-        return False
-
-
-def http_ok(addr: str, host: str) -> bool:
-    """完整检查：TLS 后实际发起 HTTP 请求，用于 watchdog。"""
-    try:
-        with (
-            socket.create_connection((addr, 443), timeout=REQUEST_TIMEOUT) as sock,
             SSL.wrap_socket(sock, server_hostname=host) as tls,
         ):
             tls.settimeout(REQUEST_TIMEOUT)
@@ -126,6 +128,10 @@ def http_ok(addr: str, host: str) -> bool:
             return tls.recv(4096).startswith(b"HTTP/")
     except OSError:
         return False
+
+
+def http_ok(addr: str, host: str) -> bool:
+    return reachable(addr, host)
 
 
 def first_reachable(addrs: list[str], host: str) -> str:
@@ -143,8 +149,13 @@ def first_reachable(addrs: list[str], host: str) -> str:
 
 def ip(domain: str, exclude: str = "") -> str:
     """缓存 → DoH A → 系统 DNS → 静态 IP；健康检查只做优选，不作为硬门槛。"""
+    memo = VALIDATED.get(domain)
+    if memo and memo[0] != exclude and time.monotonic() - memo[1] < VALID_TTL:
+        return memo[0]
+
     cached = load_nodes().get(domain, "")
     if cached and cached != exclude and reachable(cached, domain):
+        VALIDATED[domain] = (cached, time.monotonic())
         return cached
 
     addrs = [cached]
@@ -158,9 +169,12 @@ def ip(domain: str, exclude: str = "") -> str:
     if not addrs:
         return cached if cached and cached != exclude else ""
 
-    # 只并发探测候选前几位，避免大量超时拖慢开关；探测失败仍采用 DoH 首选。
-    addr = first_reachable(addrs[:4], domain) or addrs[0]
+    # 分批并发探测，只返回真正通过 HTTP 检查的节点；宁可 502，也不返回空响应节点。
+    addr = first_reachable(addrs[:8], domain) or first_reachable(addrs[8:], domain)
+    if not addr:
+        return ""
     save_node(domain, addr)
+    VALIDATED[domain] = (addr, time.monotonic())
     return addr
 
 

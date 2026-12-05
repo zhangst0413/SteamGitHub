@@ -17,13 +17,15 @@ SteamGitHub 加速桌面端：Python 后端 + pywebview + 原生 HTML/CSS/JavaSc
 - `app/paths.py`：源码与 Nuitka 打包后的资源路径解析。
 - `frontend/`：`index.html`、`app.css`、`app.js`，无框架。
 - `scripts/build.py`：Nuitka 打包脚本。
+- `scripts/test_report.py`：生成测试报告、指标图与原始数据。
+- `reports/`：`TEST_REPORT.md`、`metrics.png`、`raw.json`。
 
 ## 核心功能
 
 - 代理模式：点击开启后监听随机本地端口，写入当前用户系统代理；关闭或退出时恢复原配置。
 - GitHub 域名：通过 DoH/缓存/静态 IP 选择节点，用 CONNECT 隧道透传 TLS，证书不受影响。
 - 非 GitHub 域名：直连系统 DNS，或沿用开启前已存在的 HTTP 上游代理。
-- 节点选择：缓存 → DoH A（`https://doh.pub/dns-query`）→ 系统 DNS → 静态 GitHub/Fastly IPv4。缓存和前几位候选做 0.8 秒 TLS 优选；全部超时时采用 DoH 首选，保证开关不被健康检查卡住。
+- 节点选择：缓存 → DoH A（`https://doh.pub/dns-query`）→ 系统 DNS → 静态 GitHub/Fastly IPv4。候选与缓存节点做 TCP + TLS(SNI) + HTTP 响应行验证；验证通过的节点 60 秒内复用，避免每次连接重新探测。全部验证失败时返回 502，绝不把未验证 IP 交给浏览器，否则会出现 `ERR_EMPTY_RESPONSE`。连接空响应时清除该节点缓存，下次连接重选。Watchdog 在开启后 2 秒及后续周期复查，失败即换节点。
 - 健康检查：完整 HTTP 响应行检查交给 Watchdog，在开启后 2 秒及后续周期执行，失败即换节点。已弃用 AAAA，避免浏览器 IPv6 路径异常。
 - CLI：`--status`、`--test`、`--serve`。`--serve` 阻塞运行代理，Ctrl+C 停止并恢复配置。
 - 前端：等待 `pywebviewready` 后再调用 API，只显示开关状态，不显示 hosts 路径。
@@ -78,4 +80,5 @@ uv run python main.py --status
 uv run python main.py --test
 
 uv run python scripts/build.py
+uv run python scripts/test_report.py
 ```

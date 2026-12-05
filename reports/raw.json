@@ -1,0 +1,55 @@
+{
+  "time": "2026-12-05 16:37:57",
+  "real_direct": {
+    "success": 10,
+    "total": 10,
+    "avg_ms": 223.3,
+    "p95_ms": 333.2,
+    "max_ms": 333.2
+  },
+  "direct_http": {
+    "success": 0,
+    "total": 10,
+    "avg_ms": 0,
+    "p95_ms": 0,
+    "max_ms": 0
+  },
+  "proxy_http": {
+    "success": 10,
+    "total": 10,
+    "avg_ms": 256.4,
+    "p95_ms": 310.1,
+    "max_ms": 310.1
+  },
+  "git": {
+    "success": true,
+    "ms": 1103.3,
+    "output": [
+      "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d\tHEAD"
+    ],
+    "error": ""
+  },
+  "dns": {
+    "avg_ms": 46.7,
+    "success": 5,
+    "total": 5
+  },
+  "registry": {
+    "apply_ms": 12.72,
+    "restore_ms": 0.87,
+    "restored": true
+  },
+  "rotation": {
+    "success": true,
+    "ms": 6023.3,
+    "new_ip": "20.247.166.64"
+  },
+  "gui_memory": {
+    "working_mb": 115.9,
+    "private_mb": 67.5
+  },
+  "proxy_memory": {
+    "working_mb": 42.4,
+    "private_mb": 24.4
+  }
+}

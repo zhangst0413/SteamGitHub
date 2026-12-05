@@ -15,6 +15,8 @@
 - `app/paths.py`：源码与打包后的路径解析。
 - `frontend/`：原生前端，通过 `window.pywebview.api` 调用后端。
 - `scripts/build.py`：Nuitka 打包脚本。
+- `scripts/test_report.py`：生成测试报告与指标汇总图。
+- `reports/`：测试报告、原始数据和指标图。
 - `pyproject.toml`、`uv.lock`：uv 项目依赖与锁定文件。
 
 ## 工作原理
@@ -57,3 +59,11 @@ uv run python main.py --serve     # 仅启动代理（Ctrl+C 停止并恢复配�
 ```
 
 未带参数启动 GUI。
+
+## 测试报告
+
+```bash
+uv run python scripts/test_report.py
+```
+
+生成 `reports/TEST_REPORT.md`、`reports/metrics.png`、`reports/raw.json`。
