@@ -371,7 +371,7 @@ def write_report(data: dict, chart: Path) -> Path:
         "# SteamGitHub 测试报告",
         "",
         f"- 生成时间：{data['time']}",
-        "- 版本：0.1.1（本地代理模式，无管理员权限）",
+        "- 版本：0.1.2（本地代理模式，无管理员权限）",
         f"- 样本数：{SAMPLES} 次 HTTPS 请求",
         "- 直连对照：通过临时 DNS 污染模拟（github.com 指向回环地址），直连必然失败",
         "",
