@@ -50,6 +50,17 @@ uv run python scripts/build.py
 
 Windows 构建会禁用控制台窗口并使用 `build/tray.ico` 作为应用图标；前端页面与图标会自动复制到输出目录。
 
+## 发布
+
+推送 `v` 开头的 tag 会触发 `.github/workflows/release.yml`：自动用 Nuitka 构建 Windows x64 版本，打成 `SteamGitHub-Windows-x64-<tag>.zip`（内含 `.sha256` 校验文件），并上传到 GitHub Release。
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+也可以在 GitHub Actions 页面手动运行 `Build and Release` 并填写版本号。发布使用仓库内置 `GITHUB_TOKEN`，无需额外 Secret；若提示权限不足，请在仓库 `Settings → Actions → General → Workflow permissions` 中选择 `Read and write permissions`。
+
 ## CLI
 
 ```bash

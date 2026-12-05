@@ -1,0 +1,107 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "要发布的版本号，例如 v0.1.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+      UV_FROZEN: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version-file: .python-version
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Check lockfile
+        run: uv lock --check
+
+      - name: Build standalone executable
+        run: uv run python scripts/build.py
+
+      - name: Package Windows zip
+        shell: pwsh
+        run: |
+          $version = $env:VERSION
+          if (-not $version) { throw "VERSION 未设置" }
+
+          $workspace = $env:GITHUB_WORKSPACE
+          $source = Join-Path $workspace "dist/SteamGitHub.dist"
+          if (-not (Test-Path $source)) { throw "未找到构建产物：$source" }
+
+          $releaseDir = Join-Path $workspace "release"
+          $stage = Join-Path $env:RUNNER_TEMP "SteamGitHub"
+          if (Test-Path $releaseDir) { Remove-Item -Recurse -Force $releaseDir }
+          if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
+          New-Item -ItemType Directory -Path $releaseDir | Out-Null
+          New-Item -ItemType Directory -Path $stage | Out-Null
+
+          Copy-Item -Recurse -Force (Join-Path $source "*") $stage
+
+          $readme = Join-Path $stage "README.txt"
+          Set-Content -Encoding UTF8 $readme "SteamGitHub $version"
+          Add-Content -Encoding UTF8 $readme ""
+          Add-Content -Encoding UTF8 $readme "1. 解压后运行 SteamGitHub.exe。"
+          Add-Content -Encoding UTF8 $readme "2. 点击「开启加速」开始；退出请使用系统托盘菜单「退出」。"
+          Add-Content -Encoding UTF8 $readme "3. 无需管理员权限；需要 Windows 10/11 自带的 WebView2。"
+          Add-Content -Encoding UTF8 $readme ""
+          Add-Content -Encoding UTF8 $readme "https://github.com/zhangst0413/SteamGitHub"
+
+          $assetName = "SteamGitHub-Windows-x64-$version.zip"
+          $zipPath = Join-Path $releaseDir $assetName
+          Compress-Archive -Path $stage -DestinationPath $zipPath -CompressionLevel Optimal
+
+          $hash = (Get-FileHash -Algorithm SHA256 -Path $zipPath).Hash.ToLowerInvariant()
+          Set-Content -Encoding UTF8 "$zipPath.sha256" "$hash  $assetName"
+
+          Add-Content -Path $env:GITHUB_ENV -Value "ASSET=$assetName"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ASSET }}
+          path: |
+            release/*.zip
+            release/*.sha256
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          name: SteamGitHub ${{ env.VERSION }}
+          body: |
+            Windows x64 免安装版，解压后运行 `SteamGitHub.exe`。
+            SHA256 校验文件见下方 `.sha256` 附件。
+          generate_release_notes: true
+          prerelease: ${{ contains(env.VERSION, '-') }}
+          files: |
+            release/*.zip
+            release/*.sha256
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
