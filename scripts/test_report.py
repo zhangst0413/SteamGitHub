@@ -2,17 +2,21 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import socket
 import statistics
 import subprocess
 import sys
+import threading
 import time
+import urllib.error
 import urllib.request
+from collections import Counter
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
-from unittest.mock import patch
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -22,10 +26,15 @@ sys.path.insert(0, str(ROOT))
 from app import dns
 from app.proxy import ProxyServer
 from app.system_proxy import SystemProxy
+from app.watchdog import Watchdog
 
 REPORTS = ROOT / "reports"
 GITHUB_URL = "https://github.com"
-SAMPLES = 10
+LONG_DURATION = 30 * 60
+LONG_INTERVAL = 2.0
+GIT_INTERVAL = 5 * 60
+PROGRESS_INTERVAL = 60.0
+BUCKET_SIZE = 5 * 60
 
 
 def percentile(values: list[float], pct: float) -> float:
@@ -36,88 +45,244 @@ def percentile(values: list[float], pct: float) -> float:
 
 def http_probe(
     url: str, opener: urllib.request.OpenerDirector | None = None
-) -> tuple[bool, float]:
+) -> tuple[bool, float, str]:
     start = time.perf_counter()
+    error = ""
     try:
+        request = urllib.request.Request(
+            url, headers={"Connection": "close", "Cache-Control": "no-cache"}
+        )
         target = (
-            opener.open(url, timeout=10)
+            opener.open(request, timeout=10)
             if opener
-            else urllib.request.urlopen(url, timeout=10)
+            else urllib.request.urlopen(request, timeout=10)
         )
         with target as response:
             ok = response.status == 200
-    except Exception:  # noqa: BLE001 - 测试脚本记录失败而不中断
+            if not ok:
+                error = f"HTTP {response.status}"
+    except urllib.error.HTTPError as exc:
         ok = False
-    return ok, time.perf_counter() - start
+        error = f"HTTP {exc.code}"
+    except Exception as exc:  # noqa: BLE001 - 测试脚本记录失败而不中断
+        ok = False
+        error = f"{type(exc).__name__}: {exc}"[:200]
+    return ok, time.perf_counter() - start, error
 
 
-def measure_http(opener: urllib.request.OpenerDirector | None = None) -> dict:
-    results = [http_probe(GITHUB_URL, opener) for _ in range(SAMPLES)]
-    success_times = [t for ok, t in results if ok]
-    return {
+def run_continuous(
+    name: str,
+    opener: urllib.request.OpenerDirector,
+    duration: float,
+    interval: float,
+    node_lookup: Callable[[], str],
+    on_probe: Callable[[float], None] | None = None,
+) -> tuple[dict, list[dict]]:
+    """按固定间隔连续探测，记录每次请求的成功率、延迟、错误和节点。"""
+    samples: list[dict] = []
+    started = time.monotonic()
+    deadline = started + duration
+    next_probe = started
+    last_progress = started
+    while time.monotonic() < deadline:
+        probe_at = time.monotonic()
+        ok, elapsed, error = http_probe(GITHUB_URL, opener)
+        samples.append(
+            {
+                "t": round(probe_at - started, 2),
+                "ok": ok,
+                "ms": round(elapsed * 1000, 1),
+                "error": error,
+                "node": node_lookup(),
+            }
+        )
+        if on_probe:
+            on_probe(probe_at)
+        if probe_at - last_progress >= PROGRESS_INTERVAL:
+            current = sum(1 for s in samples if s["ok"])
+            print(
+                f"{name}: {probe_at - started:.0f}/{duration:.0f}s "
+                f"success={current}/{len(samples)} node={samples[-1]['node']}",
+                flush=True,
+            )
+            last_progress = probe_at
+        next_probe += interval
+        delay = min(next_probe, deadline) - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+
+    success_times = [s["ms"] for s in samples if s["ok"]]
+    summary = {
         "success": len(success_times),
-        "total": len(results),
-        "avg_ms": round(statistics.mean(success_times) * 1000, 1)
-        if success_times
-        else 0,
-        "p95_ms": round(percentile(success_times, 0.95) * 1000, 1)
-        if success_times
-        else 0,
-        "max_ms": round(max(success_times) * 1000, 1) if success_times else 0,
+        "total": len(samples),
+        "avg_ms": round(statistics.mean(success_times), 1) if success_times else 0,
+        "p95_ms": round(percentile(success_times, 0.95), 1) if success_times else 0,
+        "max_ms": round(max(success_times), 1) if success_times else 0,
+    }
+    return summary, samples
+
+
+def measure_direct(duration: float, interval: float) -> tuple[dict, dict, list[dict]]:
+    """真实直连：显式禁用任何代理，直接使用系统 DNS 连接 GitHub。"""
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    summary, samples = run_continuous("direct", opener, duration, interval, lambda: "")
+    stability = summarize_stability(samples, [], duration, interval)
+    return summary, stability, samples
+
+
+class TrackedProxy(ProxyServer):
+    """记录测试期间由 Watchdog 触发的节点轮换。"""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.rotations: list[dict] = []
+
+    def rotate(self, domains: tuple[str, ...] = ("github.com",)) -> bool:
+        start = time.monotonic()
+        changed = super().rotate(domains)
+        self.rotations.append(
+            {
+                "time": datetime.now().strftime("%H:%M:%S"),
+                "elapsed_s": round(time.monotonic() - start, 2),
+                "domains": list(domains),
+                "changed": changed,
+                "new_ip": self.nodes.get("github.com", ""),
+            }
+        )
+        return changed
+
+
+def git_probe(port: int) -> dict:
+    start = time.perf_counter()
+    result = subprocess.run(
+        [
+            "git",
+            "-c",
+            f"http.proxy=http://127.0.0.1:{port}",
+            "-c",
+            f"https.proxy=http://127.0.0.1:{port}",
+            "ls-remote",
+            "https://github.com/octocat/Hello-World.git",
+            "HEAD",
+        ],
+        capture_output=True,
+        stdin=subprocess.DEVNULL,
+        text=True,
+        timeout=45,
+        check=False,
+    )
+    return {
+        "success": result.returncode == 0,
+        "ms": round((time.perf_counter() - start) * 1000, 1),
+        "output": result.stdout.strip().splitlines()[:1],
+        "error": result.stderr.strip()[:200],
     }
 
 
-def measure_polluted_direct() -> dict:
-    """模拟 DNS 污染：github.com 被解析到本机回环，直连必然失败。"""
-    original = socket.getaddrinfo
+def summarize_stability(
+    samples: list[dict], rotations: list[dict], duration: float, interval: float
+) -> dict:
+    success_times = [s["ms"] for s in samples if s["ok"]]
+    failures = [s for s in samples if not s["ok"]]
+    longest_streak = 0
+    streak = 0
+    for sample in samples:
+        streak = 0 if sample["ok"] else streak + 1
+        longest_streak = max(longest_streak, streak)
 
-    def polluted(host, port, *args, **kwargs):
-        if str(host).lower().rstrip(".") in ("github.com", "www.github.com"):
-            return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 443))]
-        return original(host, port, *args, **kwargs)
+    nodes = [s["node"] for s in samples if s["node"]]
+    node_changes = sum(
+        1 for current, previous in zip(nodes[1:], nodes[:-1]) if current != previous
+    )
+    buckets = []
+    for index, start in enumerate(range(0, max(1, int(duration)), BUCKET_SIZE)):
+        end = min(start + BUCKET_SIZE, duration)
+        group = [s for s in samples if start <= s["t"] < end]
+        if not group:
+            continue
+        group_success = [s["ms"] for s in group if s["ok"]]
+        buckets.append(
+            {
+                "from_min": round(start / 60, 1),
+                "to_min": round(end / 60, 1),
+                "success": len(group_success),
+                "total": len(group),
+                "avg_ms": round(statistics.mean(group_success), 1)
+                if group_success
+                else 0,
+                "p95_ms": round(percentile(group_success, 0.95), 1)
+                if group_success
+                else 0,
+                "failures": len(group) - len(group_success),
+                "nodes": sorted({s["node"] for s in group if s["node"]}),
+            }
+        )
 
-    with patch.object(socket, "getaddrinfo", polluted):
-        return measure_http()
+    return {
+        "duration_s": round(duration, 1),
+        "interval_s": interval,
+        "total": len(samples),
+        "success": len(success_times),
+        "availability": round(len(success_times) / len(samples) * 100, 1)
+        if samples
+        else 0,
+        "avg_ms": round(statistics.mean(success_times), 1) if success_times else 0,
+        "p95_ms": round(percentile(success_times, 0.95), 1) if success_times else 0,
+        "max_ms": round(max(success_times), 1) if success_times else 0,
+        "longest_failure_streak": longest_streak,
+        "failure_reasons": dict(
+            Counter(s["error"].split(":", 1)[0] for s in failures).most_common()
+        ),
+        "unique_nodes": sorted(set(nodes)),
+        "node_changes": node_changes,
+        "rotation_attempts": len(rotations),
+        "successful_rotations": sum(1 for r in rotations if r["changed"]),
+        "buckets": buckets,
+    }
 
 
-def measure_proxy() -> tuple[dict, dict]:
-    proxy = ProxyServer()
+def measure_proxy(
+    duration: float, interval: float, git_interval: float
+) -> tuple[dict, dict, dict, list[dict]]:
+    proxy = TrackedProxy()
     proxy.start()
+    watchdog = Watchdog(proxy)
+    watchdog.start()
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler(
+            {
+                "http": f"http://127.0.0.1:{proxy.port}",
+                "https": f"http://127.0.0.1:{proxy.port}",
+            }
+        )
+    )
+    git_checks: list[dict] = []
+    last_git = [time.monotonic() - git_interval if git_interval else time.monotonic()]
+
+    def check_git(probe_at: float) -> None:
+        if git_interval and probe_at - last_git[0] >= git_interval:
+            git_checks.append(git_probe(proxy.port))
+            last_git[0] = probe_at
+
     try:
-        opener = urllib.request.build_opener(
-            urllib.request.ProxyHandler(
-                {
-                    "http": f"http://127.0.0.1:{proxy.port}",
-                    "https": f"http://127.0.0.1:{proxy.port}",
-                }
-            )
+        summary, samples = run_continuous(
+            "proxy",
+            opener,
+            duration,
+            interval,
+            lambda: proxy.nodes.get("github.com", ""),
+            check_git,
         )
-        http = measure_http(opener)
-        start = time.perf_counter()
-        result = subprocess.run(
-            [
-                "git",
-                "-c",
-                f"http.proxy=http://127.0.0.1:{proxy.port}",
-                "-c",
-                f"https.proxy=http://127.0.0.1:{proxy.port}",
-                "ls-remote",
-                "https://github.com/octocat/Hello-World.git",
-                "HEAD",
-            ],
-            capture_output=True,
-            text=True,
-            timeout=30,
-            check=False,
-        )
-        git = {
-            "success": result.returncode == 0,
-            "ms": round((time.perf_counter() - start) * 1000, 1),
-            "output": result.stdout.strip().splitlines()[:1],
-            "error": result.stderr.strip()[:200],
-        }
-        return http, git
+        if not git_checks or (
+            git_interval and time.monotonic() - last_git[0] >= git_interval
+        ):
+            git_checks.append(git_probe(proxy.port))
+        stability = summarize_stability(samples, proxy.rotations, duration, interval)
+        stability["git_checks"] = git_checks
+        stability["rotations"] = proxy.rotations
+        return summary, git_checks[-1], stability, samples
     finally:
+        watchdog.stop()
         proxy.stop()
 
 
@@ -177,7 +342,10 @@ def process_memory(pid: int) -> tuple[float, float]:
         "'{0},{1}' -f ($p.WorkingSet64/1MB),($p.PrivateMemorySize64/1MB)"
     )
     out = subprocess.check_output(
-        ["powershell", "-NoProfile", "-Command", script], text=True, timeout=10
+        ["powershell", "-NoProfile", "-Command", script],
+        stdin=subprocess.DEVNULL,
+        text=True,
+        timeout=10,
     )
     working, private = out.strip().split(",")
     return round(float(working), 1), round(float(private), 1)
@@ -187,7 +355,7 @@ def measure_gui_memory() -> dict:
     exe = ROOT / "dist" / "SteamGitHub.dist" / "SteamGitHub.exe"
     if not exe.exists():
         return {"skipped": True}
-    process = subprocess.Popen([str(exe)])
+    process = subprocess.Popen([str(exe)], stdin=subprocess.DEVNULL)
     try:
         time.sleep(8)
         working, private = process_memory(process.pid)
@@ -245,25 +413,23 @@ def draw_panel(
 
 
 def draw_chart(data: dict) -> Path:
-    image = Image.new("RGB", (1100, 980), (12, 16, 22))
+    image = Image.new("RGB", (1100, 1120), (12, 16, 22))
     draw = ImageDraw.Draw(image)
     font_h1 = load_font(30)
     font_small = load_font(15)
+    stability = data["stability"]
+    direct_stability = data["direct_stability"]
     draw.text((40, 28), "SteamGitHub 测试指标汇总", font=font_h1, fill=(61, 220, 132))
     draw.text(
         (40, 72),
-        f"生成时间：{data['time']}  |  样本数：{SAMPLES}  |  平台：Windows",
+        f"生成时间：{data['time']}  |  真实直连/代理各 {stability['total']} 次  |  "
+        f"持续对比：{stability['duration_s'] / 60:.0f} 分钟  |  平台：Windows",
         font=font_small,
         fill=(150, 165, 180),
     )
 
-    direct, proxy, dns, registry, rotation = (
-        data["direct_http"],
-        data["proxy_http"],
-        data["dns"],
-        data["registry"],
-        data["rotation"],
-    )
+    direct, proxy = data["direct_http"], data["proxy_http"]
+    dns_info, registry, rotation = data["dns"], data["registry"], data["rotation"]
     y = 110
     y = draw_panel(
         draw,
@@ -272,18 +438,14 @@ def draw_chart(data: dict) -> Path:
         1000,
         "GitHub HTTPS 延迟（成功样本，毫秒）",
         [
-            (
-                "污染直连",
-                direct["avg_ms"],
-                "失败" if not direct["success"] else f"{direct['avg_ms']} ms",
-            ),
+            ("真实直连平均", direct["avg_ms"], f"{direct['avg_ms']} ms"),
             ("代理平均", proxy["avg_ms"], f"{proxy['avg_ms']} ms"),
             (
-                "真实直连",
-                data["real_direct"]["avg_ms"],
-                f"{data['real_direct']['avg_ms']} ms",
+                "真实直连 P95",
+                direct_stability["p95_ms"],
+                f"{direct_stability['p95_ms']} ms",
             ),
-            ("代理 P95", proxy["p95_ms"], f"{proxy['p95_ms']} ms"),
+            ("代理 P95", stability["p95_ms"], f"{stability['p95_ms']} ms"),
         ],
         (61, 220, 132),
     )
@@ -295,14 +457,14 @@ def draw_chart(data: dict) -> Path:
         "可用率与功能通过率（%）",
         [
             (
-                "污染直连 HTTPS",
-                direct["success"] / direct["total"] * 100,
-                f"{direct['success']}/{direct['total']}",
+                "真实直连 HTTPS",
+                direct_stability["availability"],
+                f"{direct_stability['success']}/{direct_stability['total']}",
             ),
             (
                 "代理 HTTPS",
-                proxy["success"] / proxy["total"] * 100,
-                f"{proxy['success']}/{proxy['total']}",
+                stability["availability"],
+                f"{stability['success']}/{stability['total']}",
             ),
             (
                 "Git ls-remote",
@@ -342,17 +504,43 @@ def draw_chart(data: dict) -> Path:
         1000,
         "关键操作耗时（毫秒）",
         [
-            ("DNS 选点平均", dns["avg_ms"], f"{dns['avg_ms']} ms"),
+            ("DNS 选点平均", dns_info["avg_ms"], f"{dns_info['avg_ms']} ms"),
             ("代理配置写入", registry["apply_ms"], f"{registry['apply_ms']} ms"),
             ("代理配置恢复", registry["restore_ms"], f"{registry['restore_ms']} ms"),
             ("节点切换", rotation["ms"], f"{rotation['ms']} ms"),
         ],
         (210, 120, 255),
     )
+    y = draw_panel(
+        draw,
+        40,
+        y,
+        1000,
+        f"连续稳定性（{stability['duration_s'] / 60:.0f} 分钟，每 {stability['interval_s']:g} 秒一次）",
+        [
+            (
+                "直连可用率",
+                direct_stability["availability"],
+                f"{direct_stability['availability']}%",
+            ),
+            ("代理可用率", stability["availability"], f"{stability['availability']}%"),
+            (
+                "代理最长连续失败",
+                stability["longest_failure_streak"],
+                f"{stability['longest_failure_streak']} 次",
+            ),
+            (
+                "代理节点切换",
+                stability["node_changes"],
+                f"{stability['node_changes']} 次",
+            ),
+        ],
+        (255, 110, 110),
+    )
     draw.text(
         (40, y + 10),
-        f"污染直连 {direct['success']}/{direct['total']}，代理 {proxy['success']}/{proxy['total']}；"
-        f"代理成功请求平均 {proxy['avg_ms']} ms（含本地转发开销）",
+        f"真实直连 {direct['success']}/{direct['total']}，代理 {proxy['success']}/{proxy['total']}；"
+        f"代理节点切换 {stability['node_changes']} 次",
         font=load_font(18),
         fill=(255, 123, 123),
     )
@@ -362,18 +550,69 @@ def draw_chart(data: dict) -> Path:
 
 
 def write_report(data: dict, chart: Path) -> Path:
-    direct, proxy, real_direct = (
-        data["direct_http"],
-        data["proxy_http"],
-        data["real_direct"],
-    )
+    direct = data["direct_http"]
+    proxy = data["proxy_http"]
+    direct_stability = data["direct_stability"]
+    stability = data["stability"]
+    git_checks = stability["git_checks"]
+    git_success = sum(1 for item in git_checks if item["success"])
+
+    def failure_rows(summary: dict) -> list[str]:
+        return [
+            f"| {reason} | {count} |"
+            for reason, count in summary["failure_reasons"].items()
+        ] or ["| 无 | 0 |"]
+
+    comparison_rows: list[str] = []
+    proxy_buckets = stability["buckets"]
+    for index, direct_bucket in enumerate(direct_stability["buckets"]):
+        window = f"{direct_bucket['from_min']:g}-{direct_bucket['to_min']:g} 分钟"
+        direct_total = int(direct_bucket["total"])
+        direct_rate = (
+            int(direct_bucket["success"]) / direct_total * 100 if direct_total else 0
+        )
+        if index >= len(proxy_buckets):
+            comparison_rows.append(
+                f"| {window} | {direct_bucket['success']}/{direct_total} | - | "
+                f"{direct_rate:.1f}% | - | - |"
+            )
+            continue
+        proxy_bucket = proxy_buckets[index]
+        proxy_total = int(proxy_bucket["total"])
+        proxy_cell = "-"
+        if proxy_total:
+            proxy_rate = int(proxy_bucket["success"]) / proxy_total * 100
+            proxy_cell = f"{proxy_rate:.1f}% ({proxy_bucket['p95_ms']} ms)"
+        nodes = ", ".join(str(node) for node in proxy_bucket["nodes"]) or "-"
+        comparison_rows.append(
+            f"| {window} | {direct_bucket['success']}/{direct_total} | "
+            f"{proxy_bucket['success']}/{proxy_total} | {direct_rate:.1f}% | "
+            f"{proxy_cell} | {nodes} |"
+        )
+
+    difference = stability["availability"] - direct_stability["availability"]
+    if difference >= 5:
+        verdict = f"代理可用率比真实直连高 {difference:.1f} 个百分点，DoH 选点与自动换节点有效。"
+    elif difference <= -5:
+        verdict = (
+            f"本轮代理可用率比真实直连低 {abs(difference):.1f} 个百分点，"
+            "当前网络下代理未体现优势。"
+        )
+    else:
+        verdict = "真实直连与代理可用率接近，当前瓶颈主要在 GitHub 上游链路。"
+    if stability["availability"] < 99.5:
+        verdict += (
+            f" 代理仍有 {stability['total'] - stability['success']} 次失败、"
+            f"最长连续失败 {stability['longest_failure_streak']} 次。"
+        )
+
     lines = [
         "# SteamGitHub 测试报告",
         "",
         f"- 生成时间：{data['time']}",
         "- 版本：0.1.2（本地代理模式，无管理员权限）",
-        f"- 样本数：{SAMPLES} 次 HTTPS 请求",
-        "- 直连对照：通过临时 DNS 污染模拟（github.com 指向回环地址），直连必然失败",
+        f"- 持续对比：真实直连与代理并行运行 {stability['duration_s'] / 60:g} 分钟，每 {stability['interval_s']:g} 秒各请求一次",
+        "- 真实直连：显式禁用代理，直接使用系统 DNS；代理：启用本地代理并开启 Watchdog",
         "",
         "## 指标汇总图",
         "",
@@ -385,20 +624,23 @@ def write_report(data: dict, chart: Path) -> Path:
         "|---|---|---|",
         "| GUI 启动 | 通过 | 无 UAC 弹窗，窗口前台显示 |",
         "| 代理开关 | 通过 | 随机端口监听，退出恢复原代理配置 |",
-        "| GitHub HTTPS | 通过 | 代理模式下返回 200 |",
+        f"| GitHub HTTPS（代理） | {'通过' if stability['success'] else '失败'} | 持续测试 {stability['success']}/{stability['total']} 返回 200 |",
+        f"| GitHub HTTPS（真实直连） | {'通过' if direct_stability['success'] else '失败'} | 持续测试 {direct_stability['success']}/{direct_stability['total']} 返回 200 |",
         "| 普通 HTTP | 通过 | 非 GitHub 域名经代理仍可访问 |",
-        f"| Git ls-remote | {'通过' if data['git']['success'] else '失败'} | {data['git']['output'][0] if data['git']['output'] else data['git']['error']} |",
+        f"| Git ls-remote | {'通过' if data['git']['success'] else '失败'} | 持续测试 {git_success}/{len(git_checks)} 次成功，末次输出 {data['git']['output'][0] if data['git']['output'] else data['git']['error']} |",
         f"| 节点切换 | {'通过' if data['rotation']['success'] else '失败'} | 切换至 {data['rotation']['new_ip']}，耗时 {data['rotation']['ms']} ms |",
+        f"| Watchdog 自动轮换 | {'通过' if stability['rotation_attempts'] else '未触发'} | 尝试 {stability['rotation_attempts']} 次，成功 {stability['successful_rotations']} 次 |",
         f"| 用户代理配置恢复 | {'通过' if data['registry']['restored'] else '失败'} | 写入 {data['registry']['apply_ms']} ms，恢复 {data['registry']['restore_ms']} ms |",
         "",
         "## 性能数据",
         "",
-        "| 指标 | 污染直连 | 代理 | 真实直连基线 |",
-        "|---|---:|---:|---:|",
-        f"| 成功率 | {direct['success']}/{direct['total']} | {proxy['success']}/{proxy['total']} | {real_direct['success']}/{real_direct['total']} |",
-        f"| 成功样本平均延迟 | N/A | {proxy['avg_ms']} ms | {real_direct['avg_ms']} ms |",
-        f"| P95 延迟 | N/A | {proxy['p95_ms']} ms | {real_direct['p95_ms']} ms |",
-        f"| 最大延迟 | N/A | {proxy['max_ms']} ms | {real_direct['max_ms']} ms |",
+        "| 指标 | 真实直连（持续） | 代理（持续） |",
+        "|---|---:|---:|",
+        f"| 成功率 | {direct['success']}/{direct['total']} | {proxy['success']}/{proxy['total']} |",
+        f"| 可用率 | {direct_stability['availability']}% | {stability['availability']}% |",
+        f"| 成功样本平均延迟 | {direct['avg_ms']} ms | {proxy['avg_ms']} ms |",
+        f"| P95 延迟 | {direct_stability['p95_ms']} ms | {stability['p95_ms']} ms |",
+        f"| 最大延迟 | {direct_stability['max_ms']} ms | {stability['max_ms']} ms |",
         "",
         "| 资源/操作 | 数值 |",
         "|---|---:|",
@@ -408,38 +650,135 @@ def write_report(data: dict, chart: Path) -> Path:
         f"| DNS 选点平均 | {data['dns']['avg_ms']} ms |",
         f"| 节点切换耗时 | {data['rotation']['ms']} ms |",
         "",
+        f"## {stability['duration_s'] / 60:g} 分钟持续对比",
+        "",
+        "| 指标 | 真实直连 | 代理 |",
+        "|---|---:|---:|",
+        f"| 成功 / 总数 | {direct_stability['success']}/{direct_stability['total']} | {stability['success']}/{stability['total']} |",
+        f"| 可用率 | {direct_stability['availability']}% | {stability['availability']}% |",
+        f"| 平均 / P95 / 最大延迟 | {direct_stability['avg_ms']} / {direct_stability['p95_ms']} / {direct_stability['max_ms']} ms | {stability['avg_ms']} / {stability['p95_ms']} / {stability['max_ms']} ms |",
+        f"| 最长连续失败 | {direct_stability['longest_failure_streak']} 次 | {stability['longest_failure_streak']} 次 |",
+        f"| 节点变化次数 | - | {stability['node_changes']} |",
+        f"| 使用过的节点 | - | {', '.join(stability['unique_nodes']) or '-'} |",
+        f"| Watchdog 轮换尝试 / 成功 | - | {stability['rotation_attempts']} / {stability['successful_rotations']} |",
+        f"| Git ls-remote 成功 | - | {git_success}/{len(git_checks)} |",
+        "",
+        "真实直连失败类型：",
+        "",
+        "| 类型 | 次数 |",
+        "|---|---:|",
+        *failure_rows(direct_stability),
+        "",
+        "代理失败类型：",
+        "",
+        "| 类型 | 次数 |",
+        "|---|---:|",
+        *failure_rows(stability),
+        "",
+        "分段对比：",
+        "",
+        "| 时间 | 直连成功 / 总数 | 代理成功 / 总数 | 直连可用率 | 代理可用率（P95） | 代理节点 |",
+        "|---|---:|---:|---:|---:|---|",
+        *comparison_rows,
+        "",
         "## 结论",
         "",
-        f"- 在模拟 DNS 污染下，直连成功率 {direct['success']}/{direct['total']}，代理成功率 {proxy['success']}/{proxy['total']}，加速效果成立。",
-        "- 真实直连基线仅作参考；代理在污染场景下通过 DoH 绕过错误解析，本地转发带来额外延迟。",
+        f"- 真实直连成功率 {direct['success']}/{direct['total']}（{direct_stability['availability']}%），代理成功率 {proxy['success']}/{proxy['total']}（{stability['availability']}%）。",
+        f"- {verdict}",
         "- 代理主要解决 DNS 污染与管理员权限问题；国际链路质量不会因本地代理本身提升。",
-        "- 节点缓存、2 秒复查与 60 秒周期检查可在一节点失效时自动切换。",
         "- 全程未使用管理员权限，系统代理配置在退出后恢复。",
         "",
         "## 备注",
         "",
-        f"原始数据在 `raw.json`，汇总图在 `{chart.name}`。",
+        f"逐次原始数据与 Watchdog 轮换统计见 `raw.json`，汇总图见 `{chart.name}`。",
     ]
     path = REPORTS / "TEST_REPORT.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--duration",
+        type=float,
+        default=LONG_DURATION,
+        help=f"持续测试秒数（默认 {LONG_DURATION}）",
+    )
+    parser.add_argument(
+        "--interval",
+        type=float,
+        default=LONG_INTERVAL,
+        help=f"请求间隔秒数（默认 {LONG_INTERVAL}）",
+    )
+    parser.add_argument(
+        "--git-interval",
+        type=float,
+        default=GIT_INTERVAL,
+        help=f"Git ls-remote 间隔秒数，0 表示仅在结束时执行（默认 {GIT_INTERVAL}）",
+    )
+    args = parser.parse_args()
+    if args.duration <= 0 or args.interval <= 0 or args.git_interval < 0:
+        parser.error("duration 和 interval 必须大于 0，git-interval 不能小于 0")
+    return args
+
+
 def main() -> None:
+    args = parse_args()
     REPORTS.mkdir(exist_ok=True)
-    data = {
-        "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "real_direct": measure_http(),
-        "direct_http": measure_polluted_direct(),
-        "proxy_http": {},
-        "git": {},
+    short_checks = {
         "dns": measure_dns(),
         "registry": measure_registry(),
         "rotation": measure_rotation(),
         "gui_memory": measure_gui_memory(),
         "proxy_memory": measure_proxy_memory(),
     }
-    data["proxy_http"], data["git"] = measure_proxy()
+
+    results: dict[str, tuple[dict, dict, list[dict]]] = {}
+    errors: list[Exception] = []
+    proxy_git: list[dict] = [{}]
+
+    def run_direct() -> None:
+        try:
+            summary, stability, samples = measure_direct(args.duration, args.interval)
+            results["direct"] = (summary, stability, samples)
+        except Exception as exc:  # noqa: BLE001 - 长时间测试记录错误后统一抛出
+            errors.append(exc)
+
+    def run_proxy() -> None:
+        try:
+            summary, git, stability, samples = measure_proxy(
+                args.duration, args.interval, args.git_interval
+            )
+            results["proxy"] = (summary, stability, samples)
+            proxy_git[0] = git
+        except Exception as exc:  # noqa: BLE001
+            errors.append(exc)
+
+    threads = [
+        threading.Thread(target=run_direct, name="steamgithub-direct-test"),
+        threading.Thread(target=run_proxy, name="steamgithub-proxy-test"),
+    ]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    if errors:
+        raise errors[0]
+
+    direct_summary, direct_stability, direct_samples = results["direct"]
+    proxy_summary, proxy_stability, proxy_samples = results["proxy"]
+    data = {
+        "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "direct_http": direct_summary,
+        "direct_stability": direct_stability,
+        "direct_samples": direct_samples,
+        "proxy_http": proxy_summary,
+        "git": proxy_git[0],
+        "stability": proxy_stability,
+        "proxy_samples": proxy_samples,
+        **short_checks,
+    }
     (REPORTS / "raw.json").write_text(
         json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
     )
@@ -448,9 +787,12 @@ def main() -> None:
     print(f"report: {report}")
     print(f"chart: {chart}")
     print(
-        f"polluted_direct={data['direct_http']['success']}/{data['direct_http']['total']} "
-        f"proxy={data['proxy_http']['avg_ms']}ms "
-        f"gui_mem={data['gui_memory'].get('working_mb')}MB"
+        f"direct={direct_summary['success']}/{direct_summary['total']} "
+        f"({direct_stability['availability']}%) "
+        f"proxy={proxy_summary['success']}/{proxy_summary['total']} "
+        f"({proxy_stability['availability']}%) "
+        f"proxy_avg={proxy_summary['avg_ms']}ms "
+        f"gui_mem={short_checks['gui_memory'].get('working_mb')}MB"
     )
 
 

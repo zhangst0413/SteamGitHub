@@ -90,9 +90,10 @@ class ProxyServer:
             "hosts_path": f"127.0.0.1:{self.port}" if self.sock else "",
         }
 
-    def rotate(self) -> bool:
+    def rotate(self, domains: tuple[str, ...] = ("github.com",)) -> bool:
+        """只轮换指定域名，避免一次故障重探全部 GitHub 域名。"""
         changed = False
-        for host in dns.DOMAINS:
+        for host in domains:
             old = self.nodes.get(host, "")
             dns.invalidate(host)
             new = dns.ip(host, exclude=old)
@@ -131,7 +132,13 @@ class ProxyServer:
             if not addr:
                 return None
             self.nodes[host] = addr
-            return socket.create_connection((addr, port), timeout=5)
+            try:
+                return socket.create_connection((addr, port), timeout=5)
+            except OSError as exc:
+                LOG.debug("connect %s via %s failed: %s", host, addr, exc)
+                dns.mark_bad(host, addr)
+                self.nodes.pop(host, None)
+                return None
         if self.upstream:
             up = socket.create_connection(upstream_hostport(self.upstream), timeout=5)
             up.sendall(
@@ -167,8 +174,7 @@ class ProxyServer:
                 client.sendall(b"HTTP/1.1 200 Connection Established\r\n\r\n")
                 transferred = self._relay(client, upstream)
                 if transferred == 0 and is_github(host):
-                    dns.invalidate(host)
-                    self.nodes.pop(host, None)
+                    dns.mark_bad(host, self.nodes.pop(host, ""))
                 return
 
             parsed = urlsplit(target)
@@ -201,7 +207,9 @@ class ProxyServer:
                 lines = head.split(b"\r\n")
                 lines[0] = f"{method} {path} {version}".encode("latin-1")
                 upstream.sendall(b"\r\n".join(lines) + b"\r\n\r\n" + body)
-            self._relay(client, upstream)
+            transferred = self._relay(client, upstream)
+            if transferred == 0 and is_github(host):
+                dns.mark_bad(host, self.nodes.pop(host, ""))
         except (OSError, ValueError) as exc:
             LOG.debug("proxy handle failed: %s", exc)
         finally:

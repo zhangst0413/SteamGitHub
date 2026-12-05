@@ -7,10 +7,10 @@ SteamGitHub 加速桌面端：Python 后端 + pywebview + 原生 HTML/CSS/JavaSc
 ## 目录
 
 - `main.py`：3 行入口启动器，不包含业务逻辑。
-- `app/dns.py`：节点缓存（`%LOCALAPPDATA%/steamgithub/nodes.json`）、DoH A 解析、系统 DNS 与静态 GitHub/Fastly IPv4 兜底、TLS 优选与 HTTP 健康检查、`test()`。
+- `app/dns.py`：节点缓存（`%LOCALAPPDATA%/steamgithub/nodes.json`）、DoH A 解析、系统 DNS 与静态 GitHub/Fastly IPv4 兜底、TLS 优选与 HTTP 健康检查、失败节点短期隔离、按域名串行选点、`test()`。
 - `app/proxy.py`：本地 HTTP CONNECT 代理；GitHub 走 DoH 节点，其他域名直连或走原上游代理；负责节点切换与健康判断。
 - `app/system_proxy.py`：Windows HKCU 用户级代理设置、原配置备份与恢复；无需管理员。
-- `app/watchdog.py`：加速开启后 2 秒复查、启动 5 秒后首查，之后每 60 秒检查一次；不可达时调用 `proxy.rotate()`。
+- `app/watchdog.py`：加速开启后 2 秒复查、启动 3 秒后首查，之后每 20 秒检查一次；不可达时只轮换故障域名，切换后 5 秒复查，无备用节点时 30 秒退避。
 - `app/api.py`：`window.pywebview.api.get_status()` / `set_enabled()`。
 - `app/gui.py`：pywebview 窗口、主屏居中、关闭隐藏、系统托盘；退出时停止代理并恢复系统代理。
 - `app/cli.py`：CLI 分发；GUI 依赖延迟导入。
@@ -25,8 +25,8 @@ SteamGitHub 加速桌面端：Python 后端 + pywebview + 原生 HTML/CSS/JavaSc
 - 代理模式：点击开启后监听随机本地端口，写入当前用户系统代理；关闭或退出时恢复原配置。
 - GitHub 域名：通过 DoH/缓存/静态 IP 选择节点，用 CONNECT 隧道透传 TLS，证书不受影响。
 - 非 GitHub 域名：直连系统 DNS，或沿用开启前已存在的 HTTP 上游代理。
-- 节点选择：缓存 → DoH A（`https://doh.pub/dns-query`）→ 系统 DNS → 静态 GitHub/Fastly IPv4。候选与缓存节点做 TCP + TLS(SNI) + HTTP 响应行验证；验证通过的节点 60 秒内复用，避免每次连接重新探测。全部验证失败时返回 502，绝不把未验证 IP 交给浏览器，否则会出现 `ERR_EMPTY_RESPONSE`。连接空响应时清除该节点缓存，下次连接重选。Watchdog 在开启后 2 秒及后续周期复查，失败即换节点。
-- 健康检查：完整 HTTP 响应行检查交给 Watchdog，在开启后 2 秒及后续周期执行，失败即换节点。已弃用 AAAA，避免浏览器 IPv6 路径异常。
+- 节点选择：缓存 → DoH A（`https://doh.pub/dns-query`）→ 系统 DNS → 静态 GitHub/Fastly IPv4。候选与缓存节点做 TCP + TLS(SNI) + HTTP 2xx/3xx 验证；验证通过的节点 60 秒内复用，同一域名串行选点避免并发重复探测。连接失败或 CONNECT 空响应的节点隔离 10 秒，期间立即改选其他节点；仅健康探测失败不做长期隔离。全部验证失败时返回 502，绝不把未验证 IP 交给浏览器，否则会出现 `ERR_EMPTY_RESPONSE`。Watchdog 在开启后 2 秒及后续周期复查，失败只轮换 github.com。
+- 健康检查：TCP/TLS/HTTP 状态码检查既用于选点，也由 Watchdog 在开启后 2 秒及后续每 20 秒执行；失败即换节点。已弃用 AAAA，避免浏览器 IPv6 路径异常。
 - CLI：`--status`、`--test`、`--serve`。`--serve` 阻塞运行代理，Ctrl+C 停止并恢复配置。
 - 前端：等待 `pywebviewready` 后再调用 API，只显示开关状态，不显示 hosts 路径。
 

@@ -10,15 +10,17 @@ if TYPE_CHECKING:
     from app.proxy import ProxyServer
 
 LOG = logging.getLogger("steamgithub")
-FIRST_CHECK = 5.0
-INTERVAL = 60.0
-RETRY_DELAY = 10.0
+FIRST_CHECK = 3.0
+INTERVAL = 20.0
+RETRY_DELAY = 5.0
+BACKOFF = 30.0
 
 
 class Watchdog:
     def __init__(self, proxy: ProxyServer) -> None:
         self.proxy = proxy
         self._stop = threading.Event()
+        self._rotating = threading.Lock()
 
     def start(self) -> None:
         threading.Thread(
@@ -37,20 +39,27 @@ class Watchdog:
         if self.proxy.status()["enabled"] and not self.proxy.healthy():
             self._rotate()
 
-    def _rotate(self) -> None:
-        LOG.warning("github.com 不可用，切换节点")
-        if self.proxy.rotate():
-            LOG.info("节点已切换")
-        else:
-            LOG.warning("暂无可用备用节点，稍后重试")
+    def _rotate(self) -> bool:
+        if not self._rotating.acquire(blocking=False):
+            return False
+        try:
+            LOG.warning("github.com 不可用，切换节点")
+            changed = self.proxy.rotate(("github.com",))
+            if changed:
+                LOG.info("节点已切换")
+            else:
+                LOG.warning("暂无可用备用节点，稍后重试")
+            return changed
+        finally:
+            self._rotating.release()
 
     def _run(self) -> None:
         if self._stop.wait(FIRST_CHECK):
             return
         while not self._stop.is_set():
             if self.proxy.status()["enabled"] and not self.proxy.healthy():
-                self._rotate()
-                if self._stop.wait(RETRY_DELAY):
+                changed = self._rotate()
+                if self._stop.wait(RETRY_DELAY if changed else BACKOFF):
                     return
             if self._stop.wait(INTERVAL):
                 return

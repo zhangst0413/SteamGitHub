@@ -23,6 +23,9 @@ REQUEST_TIMEOUT = 3.0
 CACHE_LOCK = threading.Lock()
 VALIDATED: dict[str, tuple[str, float]] = {}
 VALID_TTL = 60.0
+BAD_IPS: dict[str, dict[str, float]] = {}
+BAD_TTL = 10.0
+DOMAIN_LOCKS: dict[str, threading.Lock] = {}
 GITHUB_IPS = (
     "140.82.114.3",
     "20.27.177.113",
@@ -91,9 +94,52 @@ def save_node(domain: str, addr: str) -> None:
             LOG.debug("cache save failed: %s", exc)
 
 
+def domain_lock(domain: str) -> threading.Lock:
+    """同一域名只允许一个线程执行健康检查，避免并发重复探测。"""
+    with CACHE_LOCK:
+        return DOMAIN_LOCKS.setdefault(domain, threading.Lock())
+
+
+def bad_addrs(domain: str) -> set[str]:
+    """返回短期内连接失败、暂时不应复用的节点。"""
+    with CACHE_LOCK:
+        marked = BAD_IPS.get(domain, {})
+        now = time.monotonic()
+        for addr in [addr for addr, at in marked.items() if now - at >= BAD_TTL]:
+            marked.pop(addr, None)
+        return set(marked)
+
+
+def mark_bad(domain: str, addr: str) -> None:
+    """连接失败后立即隔离节点，并清除它的有效缓存。"""
+    if not addr:
+        return
+    with CACHE_LOCK:
+        BAD_IPS.setdefault(domain, {})[addr] = time.monotonic()
+        memo = VALIDATED.get(domain)
+        if memo and memo[0] == addr:
+            VALIDATED.pop(domain, None)
+
+
 def invalidate(domain: str) -> None:
     """节点切换前清除内存中的有效标记。"""
-    VALIDATED.pop(domain, None)
+    with CACHE_LOCK:
+        VALIDATED.pop(domain, None)
+
+
+def set_validated(domain: str, addr: str) -> None:
+    with CACHE_LOCK:
+        if addr in BAD_IPS.get(domain, {}):
+            return
+        VALIDATED[domain] = (addr, time.monotonic())
+
+
+def validated_addr(domain: str) -> str:
+    with CACHE_LOCK:
+        memo = VALIDATED.get(domain)
+    if memo and time.monotonic() - memo[1] < VALID_TTL:
+        return memo[0]
+    return ""
 
 
 def resolve(domain: str, typ: str) -> list[str]:
@@ -115,7 +161,7 @@ def system_ips(domain: str) -> list[str]:
 
 
 def reachable(addr: str, host: str) -> bool:
-    """完整检查：TCP + TLS(SNI) + HTTP 响应行都正常才算可用。"""
+    """完整检查：TCP + TLS(SNI) + HTTP 2xx/3xx 都正常才算可用。"""
     try:
         with (
             socket.create_connection((addr, 443), timeout=CONNECT_TIMEOUT) as sock,
@@ -125,8 +171,13 @@ def reachable(addr: str, host: str) -> bool:
             tls.sendall(
                 f"GET / HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n".encode()
             )
-            return tls.recv(4096).startswith(b"HTTP/")
-    except OSError:
+            line = tls.recv(4096).split(b"\r\n", 1)[0].split()
+            return (
+                len(line) >= 2
+                and line[0].startswith(b"HTTP/1.")
+                and 200 <= int(line[1]) < 400
+            )
+    except (OSError, ValueError, IndexError):
         return False
 
 
@@ -137,26 +188,34 @@ def http_ok(addr: str, host: str) -> bool:
 def first_reachable(addrs: list[str], host: str) -> str:
     if not addrs:
         return ""
-    with ThreadPoolExecutor(max_workers=min(4, len(addrs))) as pool:
+    with ThreadPoolExecutor(max_workers=min(8, len(addrs))) as pool:
         tasks = {pool.submit(reachable, addr, host): addr for addr in addrs}
         for future in as_completed(tasks):
-            if future.result():
+            addr = tasks[future]
+            try:
+                ok = future.result()
+            except OSError:
+                ok = False
+            if ok:
                 for task in tasks:
                     task.cancel()
-                return tasks[future]
+                return addr
     return ""
 
 
-def ip(domain: str, exclude: str = "") -> str:
-    """缓存 → DoH A → 系统 DNS → 静态 IP；健康检查只做优选，不作为硬门槛。"""
-    memo = VALIDATED.get(domain)
-    if memo and memo[0] != exclude and time.monotonic() - memo[1] < VALID_TTL:
-        return memo[0]
+def select(domain: str, exclude: str = "") -> str:
+    """缓存 → DoH A → 系统 DNS → 静态 IP；失败节点短期隔离。"""
+    bad = bad_addrs(domain)
+    memo = validated_addr(domain)
+    if memo and memo != exclude and memo not in bad:
+        return memo
 
     cached = load_nodes().get(domain, "")
-    if cached and cached != exclude and reachable(cached, domain):
-        VALIDATED[domain] = (cached, time.monotonic())
-        return cached
+    if cached and cached != exclude and cached not in bad:
+        if reachable(cached, domain):
+            set_validated(domain, cached)
+            return cached
+        bad.add(cached)  # 本轮不再重复探测，但不做长期隔离
 
     addrs = [cached]
     try:
@@ -165,17 +224,23 @@ def ip(domain: str, exclude: str = "") -> str:
         LOG.debug("DoH %s failed: %s", domain, exc)
     addrs += system_ips(domain)
     addrs += list(GITHUB_IPS if domain == "github.com" else FASTLY_IPS)
-    addrs = list(dict.fromkeys(a for a in addrs if a and a != exclude))
+    addrs = list(dict.fromkeys(a for a in addrs if a and a != exclude and a not in bad))
     if not addrs:
-        return cached if cached and cached != exclude else ""
+        return ""
 
-    # 分批并发探测，只返回真正通过 HTTP 检查的节点；宁可 502，也不返回空响应节点。
+    # 并发探测，只返回真正通过 HTTP 检查的节点；宁可 502，也不返回空响应节点。
     addr = first_reachable(addrs[:8], domain) or first_reachable(addrs[8:], domain)
     if not addr:
         return ""
     save_node(domain, addr)
-    VALIDATED[domain] = (addr, time.monotonic())
+    set_validated(domain, addr)
     return addr
+
+
+def ip(domain: str, exclude: str = "") -> str:
+    """同一域名串行选点，避免多线程重复探测与缓存互相覆盖。"""
+    with domain_lock(domain):
+        return select(domain, exclude)
 
 
 def test() -> None:

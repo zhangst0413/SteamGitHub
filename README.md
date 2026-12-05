@@ -5,10 +5,10 @@
 ## 目录
 
 - `main.py`：仅入口启动器，全部实现位于 `app/` 包。
-- `app/dns.py`：节点缓存、DoH A 解析、系统 DNS 与静态 GitHub/Fastly IPv4 兜底、TLS 优选与 HTTP 健康检查。
+- `app/dns.py`：节点缓存、DoH A 解析、系统 DNS 与静态 GitHub/Fastly IPv4 兜底、TLS 优选与 HTTP 健康检查、失败节点短期隔离。
 - `app/proxy.py`：本地 HTTP CONNECT 代理；GitHub 走 DoH 节点，其他域名直连或走原上游代理。
 - `app/system_proxy.py`：当前用户级代理配置与退出恢复，无需管理员。
-- `app/watchdog.py`：加速开启后 2 秒复查、启动后 5 秒首次检查、之后每 60 秒检查；异常时自动切换节点。
+- `app/watchdog.py`：加速开启后 2 秒复查、启动后 3 秒首次检查、之后每 20 秒检查；异常时只切换故障域名。
 - `app/api.py`：暴露给 pywebview 前端的 API。
 - `app/gui.py`：pywebview 窗口与系统托盘。
 - `app/cli.py`：CLI 分发。
@@ -29,7 +29,7 @@
 4. GitHub 域名走 DoH 解析出的可用 IP，其他域名保持直连或沿用原代理；
 5. 退出程序时自动恢复原代理配置。
 
-已验证过的节点缓存到 `%LOCALAPPDATA%/steamgithub/nodes.json`，下次开启可更快命中。github.com 不可访问时会自动切换节点并刷新连接。
+已验证过的节点缓存到 `%LOCALAPPDATA%/steamgithub/nodes.json`，下次开启可更快命中。github.com 不可访问时会自动切换节点并刷新连接；连接失败的节点会被短期隔离，避免 60 秒缓存期内反复命中坏节点。
 
 ## 开发
 
@@ -77,4 +77,4 @@ uv run python main.py --serve     # 仅启动代理（Ctrl+C 停止并恢复配�
 uv run python scripts/test_report.py
 ```
 
-生成 `reports/TEST_REPORT.md`、`reports/metrics.png`、`reports/raw.json`。
+默认并行进行 30 分钟、每 2 秒一次的连续 GitHub HTTPS 测试：一组真实直连（显式禁用代理、直接使用系统 DNS），一组走本地代理并启用 Watchdog；同时定期执行 `git ls-remote`。报告直接对比两组成功率、延迟、失败类型和分段表现。可用 `--duration`、`--interval`、`--git-interval` 缩短本地验证。生成 `reports/TEST_REPORT.md`、`reports/metrics.png`、`reports/raw.json`。
