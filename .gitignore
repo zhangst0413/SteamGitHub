@@ -1,13 +1,16 @@
 # uv / Python
 .venv/
 __pycache__/
+.ruff_cache/
+.ty_cache/
 *.py[cod]
 *.egg-info/
 /dist/
-/build/bin/
+*.build/
+*.dist/
+*.onefilebuild/
 *.spec
 *.exe
-.ruff_cache/
 
 # 编辑器 / 系统
 .DS_Store
