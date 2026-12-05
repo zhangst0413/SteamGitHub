@@ -36,7 +36,7 @@ def main() -> None:
     cmd.append(str(ROOT / "main.py"))
 
     print(shlex.join(cmd))
-    subprocess.run(cmd, cwd=ROOT, check=True)
+    subprocess.run(cmd, cwd=ROOT, check=True, stdin=subprocess.DEVNULL)
 
     # Nuitka 以入口脚本名命名 .dist；重命名为应用名，便于识别。
     built = ROOT / "dist" / "main.dist"
@@ -45,7 +45,7 @@ def main() -> None:
         if target.exists():
             shutil.rmtree(target)
         built.rename(target)
-    print(f"完成：{target}")
+    print(f"Done: {target}")
 
 
 if __name__ == "__main__":

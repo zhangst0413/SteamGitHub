@@ -610,7 +610,7 @@ def write_report(data: dict, chart: Path) -> Path:
         "# SteamGitHub 测试报告",
         "",
         f"- 生成时间：{data['time']}",
-        "- 版本：0.1.2（本地代理模式，无管理员权限）",
+        "- 版本：0.1.3（本地代理模式，无管理员权限）",
         f"- 持续对比：真实直连与代理并行运行 {stability['duration_s'] / 60:g} 分钟，每 {stability['interval_s']:g} 秒各请求一次",
         "- 真实直连：显式禁用代理，直接使用系统 DNS；代理：启用本地代理并开启 Watchdog",
         "",

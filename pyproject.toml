@@ -1,6 +1,6 @@
 [project]
 name = "steamgithub"
-version = "0.1.2"
+version = "0.1.3"
 description = "SteamGitHub 加速桌面端"
 readme = "README.md"
 authors = [
