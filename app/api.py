@@ -4,24 +4,25 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from app import hosts
-
 if TYPE_CHECKING:
+    from app.proxy import ProxyServer
     from app.watchdog import Watchdog
 
 
 class Api:
     """前端调用：window.pywebview.api.get_status() / set_enabled()。"""
 
-    def __init__(self, watchdog: Watchdog | None = None) -> None:
+    def __init__(self, proxy: ProxyServer, watchdog: Watchdog) -> None:
+        self._proxy = proxy
         self._watchdog = watchdog
 
     def get_status(self) -> dict:
-        return hosts.status()
+        return self._proxy.status()
 
     def set_enabled(self, enabled: bool) -> dict:
-        # GUI 启动时已提权，开关不再触发 UAC。
-        hosts.apply() if enabled else hosts.restore()
-        if enabled and self._watchdog:
+        if enabled:
+            self._proxy.start()
             self._watchdog.check_once(delay=2.0)
-        return hosts.status()
+        else:
+            self._proxy.stop()
+        return self._proxy.status()

@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-LOG = logging.getLogger("github-hosts")
+LOG = logging.getLogger("steamgithub")
 DOH = "https://doh.pub/dns-query"
 SSL = ssl.create_default_context()
 CONNECT_TIMEOUT = 0.8
@@ -54,7 +54,7 @@ def cache_path() -> Path:
         base = Path.home() / "Library" / "Application Support"
     else:
         base = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
-    return base / "github-hosts" / "nodes.json"
+    return base / "steamgithub" / "nodes.json"
 
 
 def load_nodes() -> dict[str, str]:

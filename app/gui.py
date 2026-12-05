@@ -10,18 +10,22 @@ from PIL import Image
 
 from app.api import Api
 from app.paths import ROOT
+from app.proxy import ProxyServer
+from app.system_proxy import SystemProxy
 from app.watchdog import Watchdog
 
 WIDTH, HEIGHT = 400, 360
 
 
 def gui() -> None:
-    watchdog = Watchdog()
+    proxy = ProxyServer(SystemProxy())
+    watchdog = Watchdog(proxy)
     watchdog.start()
-    api = Api(watchdog)
+    api = Api(proxy, watchdog)
+
     screen = webview.screens[0] if webview.screens else None  # 显式居中到主屏
     window = webview.create_window(
-        "GitHub Hosts",
+        "SteamGitHub",
         str(ROOT / "frontend" / "index.html"),
         js_api=api,
         width=WIDTH,
@@ -36,6 +40,7 @@ def gui() -> None:
     )
     if window is None:
         watchdog.stop()
+        proxy.stop()
         return
 
     quitting = False
@@ -57,15 +62,16 @@ def gui() -> None:
             nonlocal quitting
             quitting = True
             watchdog.stop()
+            proxy.stop()
             window.destroy()
             icon.stop()
 
         with Image.open(ROOT / "build" / "tray.ico") as img:
             icon_image = img.copy()
         icon = pystray.Icon(
-            "GitHub Hosts",
+            "SteamGitHub",
             icon_image,
-            "GitHub Hosts",
+            "SteamGitHub",
             pystray.Menu(
                 pystray.MenuItem("显示界面", show, default=True),
                 pystray.Menu.SEPARATOR,

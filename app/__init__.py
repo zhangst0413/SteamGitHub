@@ -1,4 +1,4 @@
-"""GitHub Hosts 桌面端。"""
+"""SteamGitHub 桌面端。"""
 
 from __future__ import annotations
 

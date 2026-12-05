@@ -1,7 +1,7 @@
 [project]
 name = "steamgithub"
 version = "0.1.0"
-description = "GitHub Hosts 加速桌面端"
+description = "SteamGitHub 加速桌面端"
 readme = "README.md"
 authors = [
     { name = "zhangst0413", email = "zhangst0413@qq.com" }
