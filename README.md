@@ -86,7 +86,7 @@ uv run python scripts/test_report.py
 
 ## 官网
 
-官网使用 mdBook，推送到 `main` 分支后由 `.github/workflows/deploy.yml` 自动构建并发布到 GitHub Pages。本地预览：
+官网使用 mdBook，推送到 `main` 或 `develop` 分支后由 `.github/workflows/deploy.yml` 自动构建并发布到 GitHub Pages。本地预览：
 
 ```bash
 mdbook serve
