@@ -1,8 +1,0 @@
-#!/usr/bin/env xdg-open
-[Desktop Entry]
-Name=安装 Watt Toolkit
-Exec=bash -c "set -o pipefail; curl -fsSL https://steampp.net/pkg/latest/steamdeck/install.sh | bash -s --"
-Icon=steamdeck-gaming-return
-Terminal=true
-Type=Application
-StartupNotify=false
