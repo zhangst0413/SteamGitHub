@@ -7,8 +7,8 @@
 ## 目录
 
 - `main.py`：仅入口启动器，全部实现位于 `app/` 包。
-- `app/dns.py`：节点缓存、DoH A 解析、系统 DNS 与静态 GitHub/Fastly IPv4 兜底、TLS 优选与 HTTP 健康检查、失败节点短期隔离。
-- `app/proxy.py`：本地 HTTP CONNECT 代理；GitHub 走 DoH 节点，其他域名直连或走原上游代理。
+- `app/dns.py`：节点缓存、多 DoH A 解析、系统 DNS 与静态 GitHub IPv4 兜底、TCP/TLS 健康候选、逐 IP 回退与失败节点短期隔离。
+- `app/proxy.py`：本地 HTTP CONNECT 代理；只加速 `github.com` / `www.github.com`，其他域名直连或走原上游代理。
 - `app/system_proxy.py`：当前用户级代理配置与退出恢复，无需管理员。
 - `app/watchdog.py`：加速开启后 2 秒复查、启动后 3 秒首次检查、之后每 20 秒检查；异常时只切换故障域名。
 - `app/api.py`：暴露给 pywebview 前端的 API。
@@ -29,10 +29,10 @@
 1. 在本机启动一个随机端口的 HTTP 代理；
 2. 将当前用户的系统代理设置为 `127.0.0.1:<随机端口>`；
 3. 浏览器/Git 等流量进入本地代理；
-4. GitHub 域名走 DoH 解析出的可用 IP，其他域名保持直连或沿用原代理；
+4. GitHub 主站走多 DoH 解析出的可用 IP，连不上时逐个尝试备用节点；其他域名保持直连或沿用原代理；
 5. 退出程序时自动恢复原代理配置。
 
-已验证过的节点缓存到 `%LOCALAPPDATA%/steamgithub/nodes.json`；内存中的健康节点 60 秒内直接复用，过期后优先重新验证当前 DoH/系统 DNS 结果，磁盘缓存与静态 IP 只作为兜底，避免旧缓存长期锁定慢节点。github.com 不可访问时会自动切换节点并刷新连接；连接失败的节点会被短期隔离。
+已验证过的节点缓存到 `%LOCALAPPDATA%/steamgithub/nodes.json`；内存中的单个有效节点 60 秒内复用，解析结果缓存 30 秒，健康候选列表缓存 10 秒。选点先做 TCP/TLS 验证，HTTP 4xx/5xx 不再误判为节点失效；同一个 CONNECT 会按健康列表逐个尝试备用节点。磁盘缓存与静态 IP 只作为兜底，避免旧缓存长期锁定慢节点。github.com 不可访问时会自动切换节点；连接失败的节点会被短期隔离。
 
 代理主要解决 DNS 污染和解析错误；当系统 DNS 本身可用且返回优质 CDN 节点时，真实直连通常更快，本地代理不会改善国际链路质量。hosts 方案同样可以避免 DNS 污染且开销更低，但需要管理员权限、无法自动健康检查/换节点，静态 IP 失效后影响全部应用。
 

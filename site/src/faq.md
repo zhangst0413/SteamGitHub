@@ -26,7 +26,7 @@
 
 ## 支持哪些 GitHub 域名？
 
-按后缀匹配 `github.com`、`githubusercontent.com`、`githubassets.com`、`github.dev`、`github.io` 及其子域名，例如 `api.github.com`、`raw.githubusercontent.com`、`github.githubassets.com`。
+只加速 GitHub 主站 `github.com` 和 `www.github.com`。`raw.githubusercontent.com`、`codeload.github.com`、`api.github.com` 等域名保持直连，或沿用开启加速前已有的 HTTP 上游代理。这样可以把选点和健康检查集中在主站，避免为很少访问的域名增加探测开销。
 
 ## 关闭或崩溃后会残留代理设置吗？
 

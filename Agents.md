@@ -7,8 +7,8 @@ SteamGitHub 加速桌面端：Python 后端 + pywebview + 原生 HTML/CSS/JavaSc
 ## 目录
 
 - `main.py`：3 行入口启动器，不包含业务逻辑。
-- `app/dns.py`：节点缓存（`%LOCALAPPDATA%/steamgithub/nodes.json`）、DoH A 解析、系统 DNS 与静态 GitHub/Fastly IPv4 兜底、TLS 优选与 HTTP 健康检查、失败节点短期隔离、按域名串行选点、`test()`。
-- `app/proxy.py`：本地 HTTP CONNECT 代理；GitHub 走 DoH 节点，其他域名直连或走原上游代理；负责节点切换与健康判断。
+- `app/dns.py`：节点缓存（`%LOCALAPPDATA%/steamgithub/nodes.json`）、多 DoH A 解析、系统 DNS 与静态 GitHub IPv4 兜底、TCP/TLS 健康候选列表、逐 IP 回退、失败节点短期隔离、按域名串行选点、`test()`。
+- `app/proxy.py`：本地 HTTP CONNECT 代理；只加速 `github.com` / `www.github.com`，其他域名直连或走原上游代理；对健康候选逐个尝试连接。
 - `app/system_proxy.py`：Windows HKCU 用户级代理设置、原配置备份与恢复；无需管理员。
 - `app/watchdog.py`：加速开启后 2 秒复查、启动 3 秒后首查，之后每 20 秒检查一次；不可达时只轮换故障域名，切换后 5 秒复查，无备用节点时 30 秒退避。
 - `app/api.py`：`window.pywebview.api.get_status()` / `set_enabled()`。
@@ -24,10 +24,10 @@ SteamGitHub 加速桌面端：Python 后端 + pywebview + 原生 HTML/CSS/JavaSc
 ## 核心功能
 
 - 代理模式：点击开启后监听随机本地端口，写入当前用户系统代理；关闭或退出时恢复原配置。
-- GitHub 域名：通过 DoH/缓存/静态 IP 选择节点，用 CONNECT 隧道透传 TLS，证书不受影响。
-- 非 GitHub 域名：直连系统 DNS，或沿用开启前已存在的 HTTP 上游代理。
-- 节点选择：内存有效缓存（60 秒）→ 当前 DoH A（`https://doh.pub/dns-query`）/系统 DNS 优先并发健康验证 → 磁盘缓存 → 静态 GitHub/Fastly IPv4。缓存过期后不直接复用旧磁盘 IP，避免慢节点长期锁定；候选做 TCP + TLS(SNI) + HTTP 2xx/3xx 验证，同一域名串行选点避免并发重复探测。连接失败或 CONNECT 空响应的节点隔离 10 秒，期间立即改选其他节点；仅健康探测失败不做长期隔离。全部验证失败时返回 502，绝不把未验证 IP 交给浏览器，否则会出现 `ERR_EMPTY_RESPONSE`。Watchdog 在开启后 2 秒及后续周期复查，失败只轮换 github.com。
-- 健康检查：TCP/TLS/HTTP 状态码检查既用于选点，也由 Watchdog 在开启后 2 秒及后续每 20 秒执行；失败即换节点。已弃用 AAAA，避免浏览器 IPv6 路径异常。
+- GitHub 主站：`github.com` / `www.github.com` 通过多 DoH/缓存/静态 IP 选择节点，用 CONNECT 隧道透传 TLS，证书不受影响；其余 GitHub 域名不特殊处理。
+- 非目标域名：直连系统 DNS，或沿用开启前已存在的 HTTP 上游代理。
+- 节点选择：内存有效节点（60 秒）→ DoH（`doh.pub`、`dns.alidns.com`、`doh.360.cn`，失败再试 `dns.google`）+ 系统 DNS（缓存 30 秒）→ 磁盘缓存 → 静态 GitHub IPv4；候选做 TCP + TLS(SNI) 并发验证，健康列表缓存 10 秒。同一个 CONNECT 按健康列表逐个尝试，前一个连接失败立即换下一个节点；全部失败才返回 502，绝不把未验证 IP 交给浏览器。磁盘缓存不直接锁定旧 IP；连接失败或 CONNECT 空响应的节点隔离 10 秒，仅健康探测失败不做长期隔离。Watchdog 只检查并轮换 `github.com`。
+- 健康检查：选点只看 TCP/TLS 是否成功，HTTP 4xx/5xx 不再误判为节点失效；Watchdog 仍对 `github.com` 做严格 HTTP 2xx/3xx 检查。已弃用 AAAA，避免浏览器 IPv6 路径异常。
 - CLI：`--status`、`--test`、`--serve`。`--serve` 阻塞运行代理，Ctrl+C 停止并恢复配置。
 - 前端：等待 `pywebviewready` 后再调用 API，只显示开关状态，不显示 hosts 路径。
 

@@ -12,18 +12,18 @@ AutoConfigURL = ""
 
 关闭或退出时恢复开启前备份的三个值。整个过程只写 `HKCU`，不需要管理员权限。
 
-GitHub 域名通过 CONNECT 隧道透传 TLS，证书链完全由浏览器与 GitHub 正常协商，程序不做中间人解密。非 GitHub 域名直连，或沿用开启前已存在的 HTTP 上游代理。
+GitHub 主站 `github.com` / `www.github.com` 通过 CONNECT 隧道透传 TLS，证书链完全由浏览器与 GitHub 正常协商，程序不做中间人解密。其余域名直连，或沿用开启前已存在的 HTTP 上游代理。
 
 ## 动态选点
 
 节点选择顺序：
 
 1. 内存中已验证节点，60 秒内直接复用；
-2. 当前 DoH A 记录（`https://doh.pub/dns-query`）与系统 DNS；
+2. 多个 DoH 端点（`doh.pub`、`dns.alidns.com`、`doh.360.cn`，必要时再试 `dns.google`）与系统 DNS，结果缓存 30 秒；
 3. 上次保存的磁盘缓存；
-4. 内置 GitHub/Fastly IPv4 兜底。
+4. 内置 GitHub IPv4 兜底。
 
-候选节点必须通过 TCP → TLS(SNI) → HTTP 2xx/3xx 检查才会交给浏览器。缓存过期后会重新验证当前 DNS 结果，避免旧的慢节点长期锁定。
+候选节点先做 TCP → TLS(SNI) 并发验证，健康列表缓存 10 秒。HTTP 4xx/5xx 不再被误判为节点失效；同一个 CONNECT 会依次尝试健康列表中的节点，前一个连接失败就换下一个。缓存过期后重新验证当前 DNS 结果，避免旧节点长期锁定。
 
 ## 故障切换
 

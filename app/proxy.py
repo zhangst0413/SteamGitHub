@@ -11,19 +11,12 @@ from app import dns
 from app.system_proxy import SystemProxy, upstream_hostport
 
 LOG = logging.getLogger("steamgithub")
-GITHUB_SUFFIXES = (
-    "github.com",
-    "githubusercontent.com",
-    "githubassets.com",
-    "github.dev",
-    "github.io",
-)
+GITHUB_HOSTS = ("github.com", "www.github.com")
 CHUNK = 65536
 
 
 def is_github(host: str) -> bool:
-    host = host.lower().rstrip(".")
-    return any(host == s or host.endswith("." + s) for s in GITHUB_SUFFIXES)
+    return host.lower().rstrip(".") in GITHUB_HOSTS
 
 
 def _pipe(src: socket.socket, dst: socket.socket) -> int:
@@ -128,17 +121,18 @@ class ProxyServer:
 
     def _connect(self, host: str, port: int) -> socket.socket | None:
         if is_github(host):
-            addr = dns.ip(host)
-            if not addr:
-                return None
-            self.nodes[host] = addr
-            try:
-                return socket.create_connection((addr, port), timeout=5)
-            except OSError as exc:
-                LOG.debug("connect %s via %s failed: %s", host, addr, exc)
-                dns.mark_bad(host, addr)
-                self.nodes.pop(host, None)
-                return None
+            for addr in dns.healthy_candidates(host):
+                try:
+                    upstream = socket.create_connection((addr, port), timeout=5)
+                except OSError as exc:
+                    LOG.debug("connect %s via %s failed: %s", host, addr, exc)
+                    dns.mark_bad(host, addr)
+                    continue
+                self.nodes[host] = addr
+                dns.save_node(host, addr)
+                dns.set_validated(host, addr)
+                return upstream
+            return None
         if self.upstream:
             up = socket.create_connection(upstream_hostport(self.upstream), timeout=5)
             up.sendall(
