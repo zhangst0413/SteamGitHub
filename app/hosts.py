@@ -9,7 +9,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from app.dns import DOMAINS, ip, reachable
+from app.dns import DOMAINS, http_ok, ip
 
 START = "# Steam++ Github Start"
 END = "# Steam++ Github End"
@@ -97,7 +97,7 @@ def rotate() -> bool:
 def healthy() -> bool:
     """检查当前 github.com 节点是否仍能正常访问。"""
     addr = entries().get("github.com", "")
-    return bool(addr) and reachable(addr, "github.com")
+    return bool(addr) and http_ok(addr, "github.com")
 
 
 def flush_dns() -> None:

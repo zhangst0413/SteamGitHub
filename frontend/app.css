@@ -144,15 +144,6 @@ h1 {
   user-select: text;
 }
 
-.hosts-path {
-  max-width: 100%;
-  margin: 26px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  opacity: 0.75;
-  overflow-wrap: anywhere;
-}
-
 [hidden] {
   display: none !important;
 }

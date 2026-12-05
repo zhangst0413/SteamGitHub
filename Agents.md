@@ -7,12 +7,12 @@ GitHub Hosts 加速桌面端：Python 后端 + pywebview + 原生 HTML/CSS/JavaS
 ## 目录
 
 - `main.py`：3 行入口启动器，不包含业务逻辑。
-- `app/dns.py`：DoH A 解析、系统 DNS 与静态 GitHub/Fastly IPv4 兜底、TCP/TLS(SNI)+HTTP 健康检查、`test()`。
+- `app/dns.py`：节点缓存（`%LOCALAPPDATA%/github-hosts/nodes.json`）、DoH A 解析、系统 DNS 与静态 GitHub/Fastly IPv4 兜底、TLS 优选与 HTTP 健康检查、`test()`。
 - `app/hosts.py`：hosts 标记段管理、`status()`/`entries()`、`apply()`/`restore()`/`rotate()`/`healthy()`、DNS 缓存刷新。
 - `app/elevate.py`：权限判断与 Windows/macOS/Linux 提权。
 - `app/api.py`：`window.pywebview.api.get_status()` / `set_enabled()`。
 - `app/gui.py`：pywebview 窗口、主屏居中、关闭隐藏、系统托盘；启动 Watchdog。
-- `app/watchdog.py`：后台健康检查，启动 5 秒后首次检查，之后每 60 秒检查一次；不可达时调用 `hosts.rotate()`。
+- `app/watchdog.py`：加速开启后 2 秒复查、启动 5 秒后首次检查，之后每 60 秒检查一次；不可达时调用 `hosts.rotate()`。
 - `app/cli.py`：CLI 分发；GUI 依赖在此延迟导入。
 - `app/paths.py`：源码与 Nuitka 打包后的路径和入口解析。
 - `frontend/`：`index.html`、`app.css`、`app.js`，无框架。
@@ -21,10 +21,11 @@ GitHub Hosts 加速桌面端：Python 后端 + pywebview + 原生 HTML/CSS/JavaS
 
 ## 核心功能
 
-- DoH 解析：`https://doh.pub/dns-query`，候选顺序为 DoH A → 系统 DNS → 静态 GitHub/Fastly IPv4；11 个 GitHub 域名在 `hosts.apply()` 中 4 并发，每个域名的同组候选 IP 再由 `first_reachable()` 并发验证，取最快可用地址。候选必须通过 TCP 443 + TLS(SNI) + HTTP 响应行检查才写入 hosts。已弃用 AAAA，避免浏览器 IPv6 路径异常。
+- 节点选择：缓存 → DoH A（`https://doh.pub/dns-query`）→ 系统 DNS → 静态 GitHub/Fastly IPv4。缓存和前几位候选做 0.8 秒 TLS 优选；全部超时时采用 DoH 首选，保证开关不被健康检查卡住。Health check（HTTP 响应行）交给 Watchdog 在开启后 2 秒及后续周期执行，失败即换节点。已弃用 AAAA，避免浏览器 IPv6 路径异常。
 - hosts 管理：使用 `# Steam++ Github Start` / `# Steam++ Github End` 标记段，只替换该段，保留其他内容。
 - 权限：GUI 启动时通过 `ensure_admin()` 立即请求一次管理员/root 权限；提权后运行 GUI，开关不再弹 UAC。内部标记 `--elevated-gui` 防止重复提权；CLI 的 `--apply` / `--restore` 不自动提权。源码模式 Windows 用 `pythonw.exe`，打包模式直接重启自身 exe，均配合 `-WindowStyle Hidden` 避免黑框。
 - CLI：`--status`、`--test`、`--apply`、`--restore`。`apply()` 必须包含 github.com 条目，否则不写 hosts。
+- 节点缓存只放在用户目录，不放程序目录，避免打包目录只读；并发读写用锁保护。
 - GUI：400×360、固定大小、主屏居中；点击关闭按钮隐藏到托盘，托盘「退出」才真正退出。
 - 前端：等待 `pywebviewready` 后再调用 API，返回 `{ enabled, hosts_path }`。
 

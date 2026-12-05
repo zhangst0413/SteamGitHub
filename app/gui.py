@@ -18,7 +18,7 @@ WIDTH, HEIGHT = 400, 360
 def gui() -> None:
     watchdog = Watchdog()
     watchdog.start()
-    api = Api()
+    api = Api(watchdog)
     screen = webview.screens[0] if webview.screens else None  # 显式居中到主屏
     window = webview.create_window(
         "GitHub Hosts",

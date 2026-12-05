@@ -7,9 +7,8 @@
   const toggle = document.getElementById('toggle');
   const toggleLabel = document.getElementById('toggle-label');
   const errorEl = document.getElementById('error');
-  const hostsPathEl = document.getElementById('hosts-path');
 
-  let status = { enabled: false, hostsPath: '' };
+  let status = { enabled: false };
   let busy = false;
   let ready = false;
 
@@ -27,10 +26,7 @@
 
   function normalize(value) {
     const data = value || {};
-    return {
-      enabled: Boolean(data.enabled),
-      hostsPath: String(data.hosts_path || data.hostsPath || ''),
-    };
+    return { enabled: Boolean(data.enabled) };
   }
 
   function showError(error) {
@@ -65,9 +61,6 @@
           ? '关闭加速'
           : '开启加速';
     powerIcon.classList.toggle('busy', busy);
-
-    hostsPathEl.textContent = status.hostsPath || '—';
-    hostsPathEl.parentElement.title = status.hostsPath;
   }
 
   async function refresh() {
