@@ -186,6 +186,7 @@ def http_ok(addr: str, host: str) -> bool:
 
 
 def first_reachable(addrs: list[str], host: str) -> str:
+    """并发探测并返回最快通过检查的节点。"""
     if not addrs:
         return ""
     with ThreadPoolExecutor(max_workers=min(8, len(addrs))) as pool:
@@ -204,37 +205,44 @@ def first_reachable(addrs: list[str], host: str) -> str:
 
 
 def select(domain: str, exclude: str = "") -> str:
-    """缓存 → DoH A → 系统 DNS → 静态 IP；失败节点短期隔离。"""
+    """有效内存缓存 → 当前 DNS → 磁盘缓存 → 静态 IP；失败节点短期隔离。"""
     bad = bad_addrs(domain)
     memo = validated_addr(domain)
     if memo and memo != exclude and memo not in bad:
         return memo
 
     cached = load_nodes().get(domain, "")
-    if cached and cached != exclude and cached not in bad:
-        if reachable(cached, domain):
-            set_validated(domain, cached)
-            return cached
-        bad.add(cached)  # 本轮不再重复探测，但不做长期隔离
-
-    addrs = [cached]
+    fresh: list[str] = []
     try:
-        addrs += resolve(domain, "A")
+        fresh += resolve(domain, "A")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         LOG.debug("DoH %s failed: %s", domain, exc)
-    addrs += system_ips(domain)
-    addrs += list(GITHUB_IPS if domain == "github.com" else FASTLY_IPS)
-    addrs = list(dict.fromkeys(a for a in addrs if a and a != exclude and a not in bad))
-    if not addrs:
-        return ""
+    fresh += system_ips(domain)
 
-    # 并发探测，只返回真正通过 HTTP 检查的节点；宁可 502，也不返回空响应节点。
-    addr = first_reachable(addrs[:8], domain) or first_reachable(addrs[8:], domain)
-    if not addr:
-        return ""
-    save_node(domain, addr)
-    set_validated(domain, addr)
-    return addr
+    seen: set[str] = set()
+
+    def usable(addrs: list[str]) -> list[str]:
+        result = []
+        for addr in addrs:
+            if addr and addr != exclude and addr not in bad and addr not in seen:
+                seen.add(addr)
+                result.append(addr)
+        return result
+
+    # 当前 DNS 优先，避免旧的静态缓存把慢节点长期锁定。
+    for candidates in (
+        usable(fresh),
+        usable([cached]),
+        usable(list(GITHUB_IPS if domain == "github.com" else FASTLY_IPS)),
+    ):
+        if not candidates:
+            continue
+        addr = first_reachable(candidates, domain)
+        if addr:
+            save_node(domain, addr)
+            set_validated(domain, addr)
+            return addr
+    return ""
 
 
 def ip(domain: str, exclude: str = "") -> str:

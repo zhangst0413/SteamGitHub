@@ -1,0 +1,13 @@
+[book]
+title = "SteamGitHub"
+authors = ["zhangst0413"]
+description = "免管理员的 GitHub 加速桌面端：本地代理、DoH 选点、自动恢复"
+language = "zh"
+src = "site/src"
+
+[build]
+build-dir = "site/book"
+
+[output.html]
+git-repository-url = "https://github.com/zhangst0413/SteamGitHub"
+site-url = "https://zhangst0413.github.io/SteamGitHub/"

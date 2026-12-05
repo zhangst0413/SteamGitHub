@@ -71,7 +71,8 @@ jobs:
           Add-Content -Encoding UTF8 $readme "2. 点击「开启加速」开始；退出请使用系统托盘菜单「退出」。"
           Add-Content -Encoding UTF8 $readme "3. 无需管理员权限；需要 Windows 10/11 自带的 WebView2。"
           Add-Content -Encoding UTF8 $readme ""
-          Add-Content -Encoding UTF8 $readme "https://github.com/zhangst0413/SteamGitHub"
+          Add-Content -Encoding UTF8 $readme "官网：https://zhangst0413.github.io/SteamGitHub/"
+          Add-Content -Encoding UTF8 $readme "源码：https://github.com/zhangst0413/SteamGitHub"
 
           $assetName = "SteamGitHub-Windows-x64-$version.zip"
           $zipPath = Join-Path $releaseDir $assetName
@@ -79,6 +80,12 @@ jobs:
 
           $hash = (Get-FileHash -Algorithm SHA256 -Path $zipPath).Hash.ToLowerInvariant()
           Set-Content -Encoding UTF8 "$zipPath.sha256" "$hash  $assetName"
+
+          # 固定文件名始终指向最新版，供官网 latest/download 直链使用。
+          $stableName = "SteamGitHub-Windows-x64.zip"
+          $stableZip = Join-Path $releaseDir $stableName
+          Copy-Item -Force $zipPath $stableZip
+          Set-Content -Encoding UTF8 "$stableZip.sha256" "$hash  $stableName"
 
           Add-Content -Path $env:GITHUB_ENV -Value "ASSET=$assetName"
 

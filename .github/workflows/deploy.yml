@@ -1,0 +1,50 @@
+name: Deploy Website to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'app/**'
+      - 'frontend/**'
+      - 'scripts/**'
+      - 'reports/**'
+      - 'dist/**'
+      - 'README.md'
+      - 'Agents.md'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  workflow_dispatch:
+
+# 连续推送时取消排队中的旧任务，避免 gh-pages 被交错写入
+concurrency:
+  group: deploy-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # 允许 Actions 写入 gh-pages 分支
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install mdBook
+        uses: peaceiris/actions-mdbook@v2
+        with:
+          mdbook-version: "0.5.4"
+
+      - name: Show mdBook version
+        run: mdbook --version
+
+      - name: Build website
+        run: mdbook build
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site/book
+          force_orphan: true

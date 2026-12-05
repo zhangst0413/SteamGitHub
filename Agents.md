@@ -19,13 +19,14 @@ SteamGitHub 加速桌面端：Python 后端 + pywebview + 原生 HTML/CSS/JavaSc
 - `scripts/build.py`：Nuitka 打包脚本。
 - `scripts/test_report.py`：生成测试报告、指标图与原始数据。
 - `reports/`：`TEST_REPORT.md`、`metrics.png`、`raw.json`。
+- `book.toml`、`site/src/`：mdBook 官网源码；`.github/workflows/deploy.yml` 发布到 GitHub Pages。
 
 ## 核心功能
 
 - 代理模式：点击开启后监听随机本地端口，写入当前用户系统代理；关闭或退出时恢复原配置。
 - GitHub 域名：通过 DoH/缓存/静态 IP 选择节点，用 CONNECT 隧道透传 TLS，证书不受影响。
 - 非 GitHub 域名：直连系统 DNS，或沿用开启前已存在的 HTTP 上游代理。
-- 节点选择：缓存 → DoH A（`https://doh.pub/dns-query`）→ 系统 DNS → 静态 GitHub/Fastly IPv4。候选与缓存节点做 TCP + TLS(SNI) + HTTP 2xx/3xx 验证；验证通过的节点 60 秒内复用，同一域名串行选点避免并发重复探测。连接失败或 CONNECT 空响应的节点隔离 10 秒，期间立即改选其他节点；仅健康探测失败不做长期隔离。全部验证失败时返回 502，绝不把未验证 IP 交给浏览器，否则会出现 `ERR_EMPTY_RESPONSE`。Watchdog 在开启后 2 秒及后续周期复查，失败只轮换 github.com。
+- 节点选择：内存有效缓存（60 秒）→ 当前 DoH A（`https://doh.pub/dns-query`）/系统 DNS 优先并发健康验证 → 磁盘缓存 → 静态 GitHub/Fastly IPv4。缓存过期后不直接复用旧磁盘 IP，避免慢节点长期锁定；候选做 TCP + TLS(SNI) + HTTP 2xx/3xx 验证，同一域名串行选点避免并发重复探测。连接失败或 CONNECT 空响应的节点隔离 10 秒，期间立即改选其他节点；仅健康探测失败不做长期隔离。全部验证失败时返回 502，绝不把未验证 IP 交给浏览器，否则会出现 `ERR_EMPTY_RESPONSE`。Watchdog 在开启后 2 秒及后续周期复查，失败只轮换 github.com。
 - 健康检查：TCP/TLS/HTTP 状态码检查既用于选点，也由 Watchdog 在开启后 2 秒及后续每 20 秒执行；失败即换节点。已弃用 AAAA，避免浏览器 IPv6 路径异常。
 - CLI：`--status`、`--test`、`--serve`。`--serve` 阻塞运行代理，Ctrl+C 停止并恢复配置。
 - 前端：等待 `pywebviewready` 后再调用 API，只显示开关状态，不显示 hosts 路径。
@@ -57,6 +58,7 @@ SteamGitHub 加速桌面端：Python 后端 + pywebview + 原生 HTML/CSS/JavaSc
   - `uv run python scripts/build.py`
   - Windows 输出：`dist/SteamGitHub.dist/SteamGitHub.exe`
 - 打包脚本携带 `frontend/` 和 `build/` 数据文件；pywebview 插件默认启用，不要再显式 `--enable-plugin=pywebview` 或 `--include-package=webview`。
+- Release 除带版本号的 ZIP 外，还要生成固定文件名 `SteamGitHub-Windows-x64.zip` 与 `.sha256`，供官网 latest 直链使用。
 - Windows 使用 `--windows-console-mode=attach`（GUI 不弹控制台，CLI 从终端启动时仍可输出）与托盘图标。
 - 打包后 `app/paths.py` 通过 `sys.argv[0]` 定位资源目录。
 
