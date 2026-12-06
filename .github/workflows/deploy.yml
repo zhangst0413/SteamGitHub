@@ -6,14 +6,13 @@ on:
       - main
       - develop
     paths-ignore:
-      - 'app/**'
-      - 'scripts/**'
+      - 'src/**'
+      - 'target/**'
       - 'reports/**'
-      - 'dist/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
       - 'README.md'
       - 'Agents.md'
-      - 'pyproject.toml'
-      - 'uv.lock'
   workflow_dispatch:
 
 # 连续推送时取消排队中的旧任务，避免 gh-pages 被交错写入

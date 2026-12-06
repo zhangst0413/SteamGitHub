@@ -23,27 +23,15 @@ jobs:
     runs-on: windows-latest
     env:
       VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
-      UV_FROZEN: "1"
-      PYTHONIOENCODING: "utf-8"
-      PYTHONUTF8: "1"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up uv and Python
-        uses: astral-sh/setup-uv@v6
-        with:
-          python-version-file: .python-version
-          enable-cache: true
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
 
-      - name: Install dependencies
-        run: uv sync --frozen
-
-      - name: Check lockfile
-        run: uv lock --check
-
-      - name: Build standalone executable
-        run: uv run python scripts/build.py
+      - name: Build release binary
+        run: cargo build --release
 
       - name: Package Windows zip
         shell: pwsh
@@ -51,18 +39,19 @@ jobs:
           $version = $env:VERSION
           if (-not $version) { throw "VERSION 未设置" }
 
-          $workspace = $env:GITHUB_WORKSPACE
-          $source = Join-Path $workspace "dist/SteamGitHub.dist"
+          $source = Join-Path $env:GITHUB_WORKSPACE "target/release/steamgithub.exe"
           if (-not (Test-Path $source)) { throw "未找到构建产物：$source" }
 
-          $releaseDir = Join-Path $workspace "release"
+          $releaseDir = Join-Path $env:GITHUB_WORKSPACE "release"
           $stage = Join-Path $env:RUNNER_TEMP "SteamGitHub"
           if (Test-Path $releaseDir) { Remove-Item -Recurse -Force $releaseDir }
           if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
           New-Item -ItemType Directory -Path $releaseDir | Out-Null
           New-Item -ItemType Directory -Path $stage | Out-Null
+          New-Item -ItemType Directory -Path (Join-Path $stage "build") | Out-Null
 
-          Copy-Item -Recurse -Force (Join-Path $source "*") $stage
+          Copy-Item -Force $source (Join-Path $stage "SteamGitHub.exe")
+          Copy-Item -Force (Join-Path $env:GITHUB_WORKSPACE "build/tray.ico") (Join-Path $stage "build/tray.ico")
 
           $readme = Join-Path $stage "README.txt"
           Set-Content -Encoding UTF8 $readme "SteamGitHub $version"
@@ -74,8 +63,6 @@ jobs:
           Add-Content -Encoding UTF8 $readme "官网：https://zhangst0413.github.io/SteamGitHub/"
           Add-Content -Encoding UTF8 $readme "源码：https://github.com/zhangst0413/SteamGitHub"
 
-          # 每个版本只上传一份带版本号的资产；README/官网链接指向发布页，
-          # 用户在发布页选择对应版本下载，避免同一 release 中出现两份相同 ZIP。
           $assetName = "SteamGitHub-Windows-x64-$version.zip"
           $zipPath = Join-Path $releaseDir $assetName
           Compress-Archive -Path $stage -DestinationPath $zipPath -CompressionLevel Optimal

@@ -1,16 +1,5 @@
-# uv / Python
-.venv/
-__pycache__/
-.ruff_cache/
-.ty_cache/
-*.py[cod]
-*.egg-info/
-/dist/
-/site/book/
-*.build/
-*.dist/
-*.onefilebuild/
-*.spec
+# Rust
+/target/
 *.exe
 
 # 编辑器 / 系统
@@ -18,3 +7,7 @@ __pycache__/
 Thumbs.db
 *.log
 *.tmp
+
+# mdBook
+/site/book/
+dist/

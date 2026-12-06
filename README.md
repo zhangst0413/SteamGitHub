@@ -1,10 +1,10 @@
 # SteamGitHub
 
-免安装、纯托盘的 GitHub 主站加速工具。[下载 Windows x64 最新版](https://github.com/zhangst0413/SteamGitHub/releases/latest) ｜ [官网](https://zhangst0413.github.io/SteamGitHub/)
+Rust 实现、纯托盘的 GitHub 主站加速工具。[前往最新发布页](https://github.com/zhangst0413/SteamGitHub/releases/latest) ｜ [官网](https://zhangst0413.github.io/SteamGitHub/)
 
-## 它解决什么问题
+## 它做什么
 
-GitHub 主站访问失败，很多时候是 DNS 污染或解析到了不可达节点。SteamGitHub 会把 `github.com` / `www.github.com` 临时指向本机，由本机选择可用 GitHub IP 并转发连接，让浏览器、Git、VS Code 等程序都能走同一条加速通道。
+GitHub 主站访问失败常由 DNS 污染或不可达节点导致。SteamGitHub 把 `github.com` / `www.github.com` 临时写入 hosts 指向 `127.0.0.1`，本机 443 端口选择可用 GitHub IP 并原样转发 TLS。浏览器、Git、VS Code 等程序无需单独配置代理。
 
 只加速 GitHub 主站，不处理 `api.github.com`、`raw.githubusercontent.com`、`codeload.github.com` 等资源域名。
 
@@ -14,37 +14,26 @@ GitHub 主站访问失败，很多时候是 DNS 污染或解析到了不可达�
 - 需要访问 GitHub 主站、Git 推送/拉取的用户
 - 不想给每个软件单独配置代理的用户
 
-启动时会弹出 UAC，需要管理员权限来临时写入 hosts；不需要 WebView2、Node.js 或 Python 运行时。
+启动时会弹出 UAC，需要管理员权限临时写入 hosts；不需要 WebView2、Node.js 或 Python 运行时。
 
-## 使用方法
+## 使用
 
-1. 从[最新发布页](https://github.com/zhangst0413/SteamGitHub/releases/latest)下载 Windows x64 ZIP（文件名带版本号）并解压；
+1. 从[最新发布页](https://github.com/zhangst0413/SteamGitHub/releases/latest)下载 Windows x64 ZIP 并解压；
 2. 运行 `SteamGitHub.exe`，在 UAC 弹窗中确认；
-3. 软件不显示窗口，直接进入系统托盘并自动开启加速；
-4. 通过托盘菜单「退出并关闭加速」退出，程序会自动还原 hosts。
+3. 软件直接进入系统托盘并自动开启加速；
+4. 通过托盘菜单「退出并关闭加速」退出，程序会还原 hosts。
 
-程序只修改 `github.com` / `www.github.com` 的 hosts 映射，退出时写回原有内容；不安装证书、不做 HTTPS 中间人、不安装驱动。
+程序不安装证书、不做 HTTPS 中间人、不安装驱动。
 
 ## 效果
 
-最近一次连续 15 分钟交替测试：
+Rust 版本 15 分钟连续测试中，直连 149/149、hosts 引流 147/147 成功，平均延迟 1022 ms / 1054 ms；进程工作集平均 13.1 MB、峰值 13.5 MB。两者可用率接近，hosts 主要解决 DNS 污染和连接失败问题，不改善国际链路质量。
 
-| 模式 | 成功率 | 平均延迟 | 最长连续失败 |
-|---|---:|---:|---:|
-| 直连 | 42.9% | 3300 ms | 35 次 |
-| SteamGitHub | 61.6% | 3389 ms | 21 次 |
-
-测试进程内存：启动前工作集 27 MB，平均 31 MB，峰值 32 MB。
-
-在这轮网络较差的环境下，SteamGitHub 的可用率更高、连续失败更短，延迟与直连接近。hosts 引流主要解决连接失败问题，不会改善国际链路质量，因此不等于“带宽提速”。
-
-详细数据、失败类型和内存采样见 [`reports/HOSTS_COMPARISON.md`](reports/HOSTS_COMPARISON.md)。
+数据与复现方式见 [`reports/HOSTS_COMPARISON.md`](reports/HOSTS_COMPARISON.md)。
 
 ## 参考项目
 
-本项目参考了 [SteamTools](https://github.com/BeyondDimension/SteamTools) 的 GitHub hosts 加速思路，包括 hosts 引流、多 DNS 解析、健康检查和逐 IP 回退。
-
-本项目为独立实现，差异是：只加速 GitHub 主站、不做 TLS 中间人、不安装根证书、不注入脚本。
+实现思路参考 [SteamTools](https://github.com/BeyondDimension/SteamTools) 的 GitHub hosts 加速：hosts 引流、多 DNS 解析、健康检查和逐 IP 回退。本项目为 Rust 独立实现，不做 TLS 中间人、不安装根证书、不注入脚本。
 
 ## 文档
 

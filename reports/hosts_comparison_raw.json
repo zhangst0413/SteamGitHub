@@ -1,2022 +1,3558 @@
 {
-  "time": "2026-12-06T22:06:23",
-  "duration_s": 900.0,
-  "interval_s": 2.0,
-  "rounds": 5,
-  "memory": {
-    "baseline": {
-      "working_mb": 27.0,
-      "private_mb": 15.8
+  "memory": [
+    {
+      "private_mb": 3.36328125,
+      "t": 1.000248,
+      "working_mb": 12.66796875
     },
-    "samples": [
-      {
-        "t": 40.33,
-        "working_mb": 28.8,
-        "private_mb": 16.0
-      },
-      {
-        "t": 74.23,
-        "working_mb": 28.7,
-        "private_mb": 15.9
-      },
-      {
-        "t": 107.9,
-        "working_mb": 30.9,
-        "private_mb": 16.8
-      },
-      {
-        "t": 138.19,
-        "working_mb": 30.6,
-        "private_mb": 16.7
-      },
-      {
-        "t": 168.25,
-        "working_mb": 30.7,
-        "private_mb": 16.9
-      },
-      {
-        "t": 200.67,
-        "working_mb": 30.5,
-        "private_mb": 16.9
-      },
-      {
-        "t": 257.32,
-        "working_mb": 30.6,
-        "private_mb": 16.9
-      },
-      {
-        "t": 287.8,
-        "working_mb": 30.6,
-        "private_mb": 16.9
-      },
-      {
-        "t": 318.39,
-        "working_mb": 30.6,
-        "private_mb": 17.0
-      },
-      {
-        "t": 352.82,
-        "working_mb": 30.7,
-        "private_mb": 17.0
-      },
-      {
-        "t": 387.19,
-        "working_mb": 30.7,
-        "private_mb": 17.0
-      },
-      {
-        "t": 421.16,
-        "working_mb": 30.7,
-        "private_mb": 17.0
-      },
-      {
-        "t": 453.69,
-        "working_mb": 30.7,
-        "private_mb": 17.0
-      },
-      {
-        "t": 485.6,
-        "working_mb": 31.6,
-        "private_mb": 18.8
-      },
-      {
-        "t": 518.25,
-        "working_mb": 31.6,
-        "private_mb": 18.8
-      },
-      {
-        "t": 554.91,
-        "working_mb": 31.9,
-        "private_mb": 19.2
-      },
-      {
-        "t": 585.58,
-        "working_mb": 32.1,
-        "private_mb": 19.4
-      },
-      {
-        "t": 620.93,
-        "working_mb": 32.0,
-        "private_mb": 19.4
-      },
-      {
-        "t": 657.96,
-        "working_mb": 32.1,
-        "private_mb": 19.4
-      },
-      {
-        "t": 688.38,
-        "working_mb": 32.1,
-        "private_mb": 19.4
-      },
-      {
-        "t": 719.74,
-        "working_mb": 32.1,
-        "private_mb": 19.4
-      },
-      {
-        "t": 762.56,
-        "working_mb": 31.9,
-        "private_mb": 19.3
-      },
-      {
-        "t": 804.81,
-        "working_mb": 32.1,
-        "private_mb": 19.4
-      },
-      {
-        "t": 847.06,
-        "working_mb": 32.1,
-        "private_mb": 19.4
-      },
-      {
-        "t": 877.63,
-        "working_mb": 32.2,
-        "private_mb": 19.4
-      }
-    ],
-    "summary": {
-      "samples": 25,
-      "avg_working_mb": 31.1,
-      "max_working_mb": 32.2,
-      "avg_private_mb": 18.0,
-      "max_private_mb": 19.4
+    {
+      "private_mb": 3.390625,
+      "t": 3.7345693,
+      "working_mb": 12.734375
+    },
+    {
+      "private_mb": 3.390625,
+      "t": 6.3966946,
+      "working_mb": 12.7421875
+    },
+    {
+      "private_mb": 3.390625,
+      "t": 9.6555841,
+      "working_mb": 12.74609375
+    },
+    {
+      "private_mb": 3.390625,
+      "t": 12.4213418,
+      "working_mb": 12.74609375
+    },
+    {
+      "private_mb": 3.41015625,
+      "t": 15.0745285,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.4296875,
+      "t": 18.109986,
+      "working_mb": 12.78125
+    },
+    {
+      "private_mb": 3.4296875,
+      "t": 20.664389,
+      "working_mb": 12.78125
+    },
+    {
+      "private_mb": 3.4296875,
+      "t": 23.3395729,
+      "working_mb": 12.78125
+    },
+    {
+      "private_mb": 3.43359375,
+      "t": 27.8220372,
+      "working_mb": 12.79296875
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 30.4993631,
+      "working_mb": 12.7578125
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 33.24168,
+      "working_mb": 12.7578125
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 37.1558222,
+      "working_mb": 12.7578125
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 42.2294858,
+      "working_mb": 12.7578125
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 44.8651175,
+      "working_mb": 12.7578125
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 48.4762819,
+      "working_mb": 12.7578125
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 51.1324671,
+      "working_mb": 12.7578125
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 54.0226031,
+      "working_mb": 12.7578125
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 56.6818074,
+      "working_mb": 12.7578125
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 59.4671778,
+      "working_mb": 12.7578125
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 62.0337715,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 64.5832327,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 67.1790905,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 69.8274281,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 72.6956201,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 75.3869577,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 79.1493517,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 81.9368054,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 84.4977689,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 87.1360035,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 90.4460732,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 93.6123616,
+      "working_mb": 12.765625
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 95.931858,
+      "working_mb": 12.765625
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 98.2854368,
+      "working_mb": 12.765625
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 100.9769213,
+      "working_mb": 12.73828125
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 105.9837978,
+      "working_mb": 12.73828125
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 108.7557402,
+      "working_mb": 12.73828125
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 111.5664981,
+      "working_mb": 12.73828125
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 114.2191221,
+      "working_mb": 12.73828125
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 116.7669041,
+      "working_mb": 12.73828125
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 119.4185432,
+      "working_mb": 12.73828125
+    },
+    {
+      "private_mb": 3.3046875,
+      "t": 122.1762524,
+      "working_mb": 12.73828125
+    },
+    {
+      "private_mb": 3.265625,
+      "t": 124.8017983,
+      "working_mb": 12.71875
+    },
+    {
+      "private_mb": 3.265625,
+      "t": 127.5995871,
+      "working_mb": 12.71875
+    },
+    {
+      "private_mb": 3.28515625,
+      "t": 130.4631047,
+      "working_mb": 12.734375
+    },
+    {
+      "private_mb": 3.28515625,
+      "t": 133.3587946,
+      "working_mb": 12.734375
+    },
+    {
+      "private_mb": 3.21484375,
+      "t": 136.1217262,
+      "working_mb": 12.6953125
+    },
+    {
+      "private_mb": 3.21484375,
+      "t": 139.9483713,
+      "working_mb": 12.6953125
+    },
+    {
+      "private_mb": 3.21484375,
+      "t": 142.5812436,
+      "working_mb": 12.6953125
+    },
+    {
+      "private_mb": 3.21484375,
+      "t": 145.22538,
+      "working_mb": 12.6953125
+    },
+    {
+      "private_mb": 3.25,
+      "t": 148.4098057,
+      "working_mb": 12.71484375
+    },
+    {
+      "private_mb": 3.25,
+      "t": 151.0792412,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.25,
+      "t": 153.9076501,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.25,
+      "t": 156.5682165,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.25,
+      "t": 159.3360931,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.25,
+      "t": 161.8912066,
+      "working_mb": 12.7265625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 164.746699,
+      "working_mb": 12.75
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 167.3821713,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 170.2709372,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 172.9566343,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 176.8937169,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 179.5733252,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 183.5856676,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 187.3696564,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 190.4585709,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 193.3405567,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 196.0880066,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 199.3340086,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.26953125,
+      "t": 202.6697397,
+      "working_mb": 12.75390625
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 206.982216,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 209.9920646,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 212.5624585,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 216.5080024,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 219.2753637,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 222.380806,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 225.0424508,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 227.7833455,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 230.4353845,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 233.2783277,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 236.1245005,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.2890625,
+      "t": 238.8583813,
+      "working_mb": 12.7734375
+    },
+    {
+      "private_mb": 3.30859375,
+      "t": 241.5998359,
+      "working_mb": 12.7890625
+    },
+    {
+      "private_mb": 3.30859375,
+      "t": 244.3920288,
+      "working_mb": 12.7890625
+    },
+    {
+      "private_mb": 3.30859375,
+      "t": 246.9362727,
+      "working_mb": 12.7890625
+    },
+    {
+      "private_mb": 3.30859375,
+      "t": 250.2591161,
+      "working_mb": 12.7890625
+    },
+    {
+      "private_mb": 3.30859375,
+      "t": 253.9085071,
+      "working_mb": 12.7890625
+    },
+    {
+      "private_mb": 3.30859375,
+      "t": 256.4642031,
+      "working_mb": 12.7890625
+    },
+    {
+      "private_mb": 3.30859375,
+      "t": 260.4532225,
+      "working_mb": 12.7890625
+    },
+    {
+      "private_mb": 3.30859375,
+      "t": 264.3257329,
+      "working_mb": 12.7890625
+    },
+    {
+      "private_mb": 3.30859375,
+      "t": 267.3813855,
+      "working_mb": 12.7890625
+    },
+    {
+      "private_mb": 3.30859375,
+      "t": 269.9273559,
+      "working_mb": 12.7890625
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 272.5868692,
+      "working_mb": 12.82421875
+    },
+    {
+      "private_mb": 3.36328125,
+      "t": 275.4187151,
+      "working_mb": 12.82421875
+    },
+    {
+      "private_mb": 3.3828125,
+      "t": 278.374319,
+      "working_mb": 12.82421875
+    },
+    {
+      "private_mb": 3.3828125,
+      "t": 281.2216144,
+      "working_mb": 12.84375
+    },
+    {
+      "private_mb": 3.3828125,
+      "t": 283.8896822,
+      "working_mb": 12.84375
+    },
+    {
+      "private_mb": 3.40234375,
+      "t": 286.7188695,
+      "working_mb": 12.84375
+    },
+    {
+      "private_mb": 3.40234375,
+      "t": 289.2656115,
+      "working_mb": 12.8515625
+    },
+    {
+      "private_mb": 3.40234375,
+      "t": 293.0607169,
+      "working_mb": 12.8515625
+    },
+    {
+      "private_mb": 3.40234375,
+      "t": 296.0020941,
+      "working_mb": 12.859375
+    },
+    {
+      "private_mb": 3.40234375,
+      "t": 298.5438729,
+      "working_mb": 12.859375
+    },
+    {
+      "private_mb": 3.46875,
+      "t": 301.0906878,
+      "working_mb": 12.984375
+    },
+    {
+      "private_mb": 3.46875,
+      "t": 304.7116328,
+      "working_mb": 12.984375
+    },
+    {
+      "private_mb": 3.46875,
+      "t": 307.6151398,
+      "working_mb": 12.984375
+    },
+    {
+      "private_mb": 3.46875,
+      "t": 310.2824288,
+      "working_mb": 12.984375
+    },
+    {
+      "private_mb": 3.46875,
+      "t": 313.0650089,
+      "working_mb": 12.984375
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 315.727604,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 318.4826829,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 321.2407852,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 324.272226,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 326.9302438,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 329.7140991,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 332.7008014,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 335.2565801,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 337.9715033,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 340.6434507,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 344.438909,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 348.0808736,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 351.6007188,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 354.148957,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 356.8056358,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 359.9544198,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 363.1610125,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 367.220949,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 370.8061611,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 374.610223,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 377.949723,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.50390625,
+      "t": 381.6239684,
+      "working_mb": 13.01953125
+    },
+    {
+      "private_mb": 3.5234375,
+      "t": 384.49308,
+      "working_mb": 13.02734375
+    },
+    {
+      "private_mb": 3.5234375,
+      "t": 387.1522984,
+      "working_mb": 13.0390625
+    },
+    {
+      "private_mb": 3.5234375,
+      "t": 390.1360334,
+      "working_mb": 13.0390625
+    },
+    {
+      "private_mb": 3.55859375,
+      "t": 392.6861646,
+      "working_mb": 13.07421875
+    },
+    {
+      "private_mb": 3.55859375,
+      "t": 395.3267434,
+      "working_mb": 13.07421875
+    },
+    {
+      "private_mb": 3.55859375,
+      "t": 398.5507871,
+      "working_mb": 13.07421875
+    },
+    {
+      "private_mb": 3.4921875,
+      "t": 404.2299338,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.4921875,
+      "t": 406.8947484,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.4921875,
+      "t": 409.618039,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.4921875,
+      "t": 413.1043273,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.4921875,
+      "t": 415.752522,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.4921875,
+      "t": 418.9027375,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.4921875,
+      "t": 421.7190015,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.4921875,
+      "t": 425.4069378,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.4921875,
+      "t": 428.0435299,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.4921875,
+      "t": 431.742482,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.4921875,
+      "t": 435.0507137,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.75390625,
+      "t": 437.914233,
+      "working_mb": 13.03515625
+    },
+    {
+      "private_mb": 3.7578125,
+      "t": 440.8281994,
+      "working_mb": 13.11328125
+    },
+    {
+      "private_mb": 3.7578125,
+      "t": 443.3789784,
+      "working_mb": 13.12890625
+    },
+    {
+      "private_mb": 3.7578125,
+      "t": 446.8090672,
+      "working_mb": 13.13671875
+    },
+    {
+      "private_mb": 3.7578125,
+      "t": 449.5990098,
+      "working_mb": 13.13671875
+    },
+    {
+      "private_mb": 3.7578125,
+      "t": 452.9724934,
+      "working_mb": 13.1484375
+    },
+    {
+      "private_mb": 3.7578125,
+      "t": 455.7466866,
+      "working_mb": 13.1484375
+    },
+    {
+      "private_mb": 3.7578125,
+      "t": 458.4105144,
+      "working_mb": 13.1484375
+    },
+    {
+      "private_mb": 3.703125,
+      "t": 460.9501728,
+      "working_mb": 13.12109375
+    },
+    {
+      "private_mb": 3.703125,
+      "t": 465.572068,
+      "working_mb": 13.12109375
+    },
+    {
+      "private_mb": 3.703125,
+      "t": 468.7644409,
+      "working_mb": 13.12109375
+    },
+    {
+      "private_mb": 3.703125,
+      "t": 471.578459,
+      "working_mb": 13.12109375
+    },
+    {
+      "private_mb": 3.73828125,
+      "t": 474.248494,
+      "working_mb": 13.15625
+    },
+    {
+      "private_mb": 3.73828125,
+      "t": 476.7832659,
+      "working_mb": 13.15625
+    },
+    {
+      "private_mb": 3.73828125,
+      "t": 480.4726845,
+      "working_mb": 13.15625
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 483.2455086,
+      "working_mb": 13.18359375
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 487.4592743,
+      "working_mb": 13.18359375
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 490.1201084,
+      "working_mb": 13.18359375
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 493.7959458,
+      "working_mb": 13.18359375
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 497.5526305,
+      "working_mb": 13.18359375
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 500.1032115,
+      "working_mb": 13.18359375
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 502.8337437,
+      "working_mb": 13.18359375
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 505.994056,
+      "working_mb": 13.18359375
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 509.5858804,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 513.476606,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 516.0311412,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 518.6968885,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 522.4782439,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 526.143207,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 530.3378512,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 533.5391655,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 536.1552858,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 538.7121754,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 541.4698662,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 544.0658469,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 547.449588,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.76953125,
+      "t": 550.1220335,
+      "working_mb": 13.1875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 553.0531885,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 555.631579,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 558.3514414,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 561.32284,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 564.1165797,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 566.6483045,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 569.4360167,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 572.0742211,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 574.8593712,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 577.4677713,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 581.149312,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 584.8618794,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 589.9670066,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 592.6057681,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.8046875,
+      "t": 595.2530422,
+      "working_mb": 13.21875
+    },
+    {
+      "private_mb": 3.83984375,
+      "t": 600.1935107,
+      "working_mb": 13.23828125
+    },
+    {
+      "private_mb": 3.83984375,
+      "t": 603.0273154,
+      "working_mb": 13.23828125
+    },
+    {
+      "private_mb": 3.83984375,
+      "t": 609.2087757,
+      "working_mb": 13.23828125
+    },
+    {
+      "private_mb": 3.83984375,
+      "t": 613.0012931,
+      "working_mb": 13.23828125
+    },
+    {
+      "private_mb": 3.83984375,
+      "t": 615.8049597,
+      "working_mb": 13.23828125
+    },
+    {
+      "private_mb": 3.83984375,
+      "t": 618.4920114,
+      "working_mb": 13.23828125
+    },
+    {
+      "private_mb": 3.83984375,
+      "t": 621.0391094,
+      "working_mb": 13.23828125
+    },
+    {
+      "private_mb": 3.83984375,
+      "t": 624.2097946,
+      "working_mb": 13.23828125
+    },
+    {
+      "private_mb": 3.83984375,
+      "t": 626.9144162,
+      "working_mb": 13.23828125
+    },
+    {
+      "private_mb": 3.83984375,
+      "t": 630.8031967,
+      "working_mb": 13.23828125
+    },
+    {
+      "private_mb": 3.89453125,
+      "t": 633.9962789,
+      "working_mb": 13.265625
+    },
+    {
+      "private_mb": 3.9609375,
+      "t": 636.8657745,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9609375,
+      "t": 639.7434467,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9609375,
+      "t": 642.6437555,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9609375,
+      "t": 645.8069249,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9609375,
+      "t": 648.4479686,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9609375,
+      "t": 651.0136432,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9609375,
+      "t": 656.5527595,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9609375,
+      "t": 659.0828348,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9609375,
+      "t": 662.7997298,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9609375,
+      "t": 665.5768801,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9609375,
+      "t": 668.3561252,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.89453125,
+      "t": 671.0204258,
+      "working_mb": 13.296875
+    },
+    {
+      "private_mb": 3.89453125,
+      "t": 673.7439854,
+      "working_mb": 13.296875
+    },
+    {
+      "private_mb": 3.9140625,
+      "t": 676.3758263,
+      "working_mb": 13.31640625
+    },
+    {
+      "private_mb": 3.9140625,
+      "t": 680.1483903,
+      "working_mb": 13.31640625
+    },
+    {
+      "private_mb": 3.9140625,
+      "t": 682.95963,
+      "working_mb": 13.31640625
+    },
+    {
+      "private_mb": 3.9140625,
+      "t": 685.5863482,
+      "working_mb": 13.31640625
+    },
+    {
+      "private_mb": 3.9140625,
+      "t": 690.2063011,
+      "working_mb": 13.31640625
+    },
+    {
+      "private_mb": 3.9375,
+      "t": 692.7730132,
+      "working_mb": 13.328125
+    },
+    {
+      "private_mb": 3.9375,
+      "t": 696.4356083,
+      "working_mb": 13.328125
+    },
+    {
+      "private_mb": 3.9375,
+      "t": 699.1303004,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9375,
+      "t": 701.8764003,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9375,
+      "t": 704.6119778,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9375,
+      "t": 707.2688906,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.9375,
+      "t": 709.9957735,
+      "working_mb": 13.3359375
+    },
+    {
+      "private_mb": 3.96875,
+      "t": 712.8045757,
+      "working_mb": 13.35546875
+    },
+    {
+      "private_mb": 3.96875,
+      "t": 715.5787299,
+      "working_mb": 13.35546875
+    },
+    {
+      "private_mb": 3.96875,
+      "t": 718.148319,
+      "working_mb": 13.35546875
+    },
+    {
+      "private_mb": 3.96875,
+      "t": 721.4341012,
+      "working_mb": 13.35546875
+    },
+    {
+      "private_mb": 3.96875,
+      "t": 724.9446652,
+      "working_mb": 13.35546875
+    },
+    {
+      "private_mb": 3.96875,
+      "t": 727.5903624,
+      "working_mb": 13.35546875
+    },
+    {
+      "private_mb": 3.96875,
+      "t": 731.2579249,
+      "working_mb": 13.35546875
+    },
+    {
+      "private_mb": 3.96875,
+      "t": 734.0238143,
+      "working_mb": 13.35546875
+    },
+    {
+      "private_mb": 3.96875,
+      "t": 736.9227436,
+      "working_mb": 13.35546875
+    },
+    {
+      "private_mb": 3.96875,
+      "t": 740.1939061,
+      "working_mb": 13.35546875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 743.3331337,
+      "working_mb": 13.41796875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 746.7404855,
+      "working_mb": 13.41796875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 751.8841603,
+      "working_mb": 13.41796875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 754.4353706,
+      "working_mb": 13.41796875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 757.1940465,
+      "working_mb": 13.41796875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 759.9014174,
+      "working_mb": 13.41796875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 763.6564921,
+      "working_mb": 13.41796875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 766.3088187,
+      "working_mb": 13.41796875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 772.0895919,
+      "working_mb": 13.41796875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 774.7444822,
+      "working_mb": 13.421875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 777.2432029,
+      "working_mb": 13.421875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 779.9000034,
+      "working_mb": 13.421875
+    },
+    {
+      "private_mb": 4.0390625,
+      "t": 782.6820193,
+      "working_mb": 13.421875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 785.3141587,
+      "working_mb": 13.4375
+    },
+    {
+      "private_mb": 4.078125,
+      "t": 788.0669503,
+      "working_mb": 13.453125
+    },
+    {
+      "private_mb": 4.078125,
+      "t": 790.7493529,
+      "working_mb": 13.45703125
+    },
+    {
+      "private_mb": 4.14453125,
+      "t": 793.3803314,
+      "working_mb": 13.52734375
+    },
+    {
+      "private_mb": 4.14453125,
+      "t": 795.9938409,
+      "working_mb": 13.52734375
+    },
+    {
+      "private_mb": 4.14453125,
+      "t": 799.051556,
+      "working_mb": 13.52734375
+    },
+    {
+      "private_mb": 4.14453125,
+      "t": 802.2732979,
+      "working_mb": 13.52734375
+    },
+    {
+      "private_mb": 4.11328125,
+      "t": 804.9139664,
+      "working_mb": 13.5078125
+    },
+    {
+      "private_mb": 4.11328125,
+      "t": 807.4463755,
+      "working_mb": 13.5078125
+    },
+    {
+      "private_mb": 4.11328125,
+      "t": 810.2376033,
+      "working_mb": 13.5078125
+    },
+    {
+      "private_mb": 4.11328125,
+      "t": 813.1568487,
+      "working_mb": 13.5078125
+    },
+    {
+      "private_mb": 4.11328125,
+      "t": 815.9268564,
+      "working_mb": 13.5078125
+    },
+    {
+      "private_mb": 4.11328125,
+      "t": 818.5582105,
+      "working_mb": 13.5078125
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 821.1908302,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 824.8812573,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 829.8698777,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 832.5457452,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 836.2348823,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 838.8705863,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 841.3991618,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 844.6815732,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 847.3120066,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 849.9881898,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 853.2091118,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 855.8751752,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 858.5303743,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 861.8065494,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 865.1639744,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 868.1409381,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 870.9276324,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 873.7416541,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 876.4019197,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 879.0677018,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 881.6361067,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 884.1836679,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 886.7162095,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 891.7345083,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 894.7660067,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 897.3136665,
+      "working_mb": 13.48046875
+    },
+    {
+      "private_mb": 4.05859375,
+      "t": 899.8625632,
+      "working_mb": 13.48046875
     }
-  },
-  "samples": {
-    "direct": [
-      {
-        "ok": false,
-        "ms": 12031.1,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12013 milliseconds",
-        "t": 12.27,
-        "round": 1,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": ""
-      },
-      {
-        "ok": false,
-        "ms": 12027.4,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12008 milliseconds",
-        "t": 26.29,
-        "round": 1,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": ""
-      },
-      {
-        "ok": false,
-        "ms": 12038.1,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12015 milliseconds",
-        "t": 40.33,
-        "round": 1,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": ""
-      },
-      {
-        "ok": false,
-        "ms": 12021.4,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12008 milliseconds",
-        "t": 54.57,
-        "round": 1,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": ""
-      },
-      {
-        "ok": true,
-        "ms": 3638.1,
-        "status": 200,
-        "error": "",
-        "t": 60.2,
-        "round": 1,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": ""
-      },
-      {
-        "ok": false,
-        "ms": 12021.0,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12006 milliseconds",
-        "t": 74.23,
-        "round": 1,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": ""
-      },
-      {
-        "ok": true,
-        "ms": 5184.8,
-        "status": 200,
-        "error": "",
-        "t": 81.61,
-        "round": 1,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": ""
-      },
-      {
-        "ok": false,
-        "ms": 12019.4,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12006 milliseconds",
-        "t": 95.63,
-        "round": 1,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": ""
-      },
-      {
-        "ok": false,
-        "ms": 22.7,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 12 ms: Could not connect to server",
-        "t": 281.73,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 23.2,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 9 ms: Could not connect to server",
-        "t": 283.75,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 23.6,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 13 ms: Could not connect to server",
-        "t": 285.78,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 28.4,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 17 ms: Could not connect to server",
-        "t": 287.8,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 30.3,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 19 ms: Could not connect to server",
-        "t": 290.03,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 30.9,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 19 ms: Could not connect to server",
-        "t": 292.06,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 26.8,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 15 ms: Could not connect to server",
-        "t": 294.09,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 26.0,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 15 ms: Could not connect to server",
-        "t": 296.12,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 23.5,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 13 ms: Could not connect to server",
-        "t": 298.14,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 25.8,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 14 ms: Could not connect to server",
-        "t": 300.17,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 24.9,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 14 ms: Could not connect to server",
-        "t": 302.19,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 27.6,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 16 ms: Could not connect to server",
-        "t": 304.22,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 16.3,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 4 ms: Could not connect to server",
-        "t": 306.24,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 29.6,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 18 ms: Could not connect to server",
-        "t": 308.27,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 20.4,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 10 ms: Could not connect to server",
-        "t": 310.29,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 35.0,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 22 ms: Could not connect to server",
-        "t": 312.32,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 30.4,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 19 ms: Could not connect to server",
-        "t": 314.35,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 18.2,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 8 ms: Could not connect to server",
-        "t": 316.37,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 19.2,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 6 ms: Could not connect to server",
-        "t": 318.39,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 24.4,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 13 ms: Could not connect to server",
-        "t": 320.61,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 22.7,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 12 ms: Could not connect to server",
-        "t": 322.63,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 19.7,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 9 ms: Could not connect to server",
-        "t": 324.65,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 15.1,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 4 ms: Could not connect to server",
-        "t": 326.67,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 17.4,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 7 ms: Could not connect to server",
-        "t": 328.69,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 27.8,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 16 ms: Could not connect to server",
-        "t": 330.72,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 14.2,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 4 ms: Could not connect to server",
-        "t": 332.73,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 24.6,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 12 ms: Could not connect to server",
-        "t": 334.76,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 18.4,
-        "status": 0,
-        "error": "curl: (7) Failed to connect to github.com:443 after 8 ms: Could not connect to server",
-        "t": 336.77,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 19.3,
-        "status": 0,
-        "error": "curl: (6) Could not resolve host: github.com",
-        "t": 338.79,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 12022.3,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12011 milliseconds",
-        "t": 352.82,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 12012.7,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12001 milliseconds",
-        "t": 367.03,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 84.8,
-        "status": 0,
-        "error": "curl: (6) Could not resolve host: github.com",
-        "t": 369.11,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 27.9,
-        "status": 0,
-        "error": "curl: (6) Could not resolve host: github.com",
-        "t": 371.14,
-        "round": 2,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 27.3,
-        "status": 0,
-        "error": "curl: (6) Could not resolve host: github.com",
-        "t": 373.17,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 12015.7,
-        "status": 200,
-        "error": "",
-        "t": 387.19,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 2580.6,
-        "status": 200,
-        "error": "",
-        "t": 391.96,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 5515.2,
-        "status": 200,
-        "error": "",
-        "t": 399.48,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 1708.3,
-        "status": 200,
-        "error": "",
-        "t": 403.19,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 811.3,
-        "status": 200,
-        "error": "",
-        "t": 406.0,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 1082.2,
-        "status": 200,
-        "error": "",
-        "t": 409.08,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 5204.5,
-        "status": 200,
-        "error": "",
-        "t": 416.29,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 2868.1,
-        "status": 200,
-        "error": "",
-        "t": 421.16,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 2178.6,
-        "status": 200,
-        "error": "",
-        "t": 425.53,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 6949.9,
-        "status": 200,
-        "error": "",
-        "t": 434.48,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 744.1,
-        "status": 200,
-        "error": "",
-        "t": 437.23,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 2974.8,
-        "status": 200,
-        "error": "",
-        "t": 442.2,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 6026.8,
-        "status": 200,
-        "error": "",
-        "t": 450.23,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 1459.4,
-        "status": 200,
-        "error": "",
-        "t": 453.69,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 2102.7,
-        "status": 200,
-        "error": "",
-        "t": 457.99,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 7165.4,
-        "status": 200,
-        "error": "",
-        "t": 467.15,
-        "round": 3,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 6627.7,
-        "status": 200,
-        "error": "",
-        "t": 657.96,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 1732.4,
-        "status": 200,
-        "error": "",
-        "t": 661.9,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2216.2,
-        "status": 200,
-        "error": "",
-        "t": 666.11,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 721.6,
-        "status": 200,
-        "error": "",
-        "t": 668.83,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2972.4,
-        "status": 200,
-        "error": "",
-        "t": 673.81,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 1554.3,
-        "status": 200,
-        "error": "",
-        "t": 677.36,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 4476.8,
-        "status": 200,
-        "error": "",
-        "t": 683.84,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2544.8,
-        "status": 200,
-        "error": "",
-        "t": 688.38,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2646.5,
-        "status": 200,
-        "error": "",
-        "t": 693.22,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 1727.2,
-        "status": 200,
-        "error": "",
-        "t": 696.95,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2727.0,
-        "status": 200,
-        "error": "",
-        "t": 701.68,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 3490.9,
-        "status": 200,
-        "error": "",
-        "t": 707.17,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 4358.7,
-        "status": 200,
-        "error": "",
-        "t": 713.53,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 1646.2,
-        "status": 200,
-        "error": "",
-        "t": 717.18,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 562.9,
-        "status": 200,
-        "error": "",
-        "t": 719.74,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 3144.9,
-        "status": 200,
-        "error": "",
-        "t": 725.07,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 825.3,
-        "status": 200,
-        "error": "",
-        "t": 727.9,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 4618.3,
-        "status": 200,
-        "error": "",
-        "t": 734.52,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": false,
-        "ms": 12023.8,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12011 milliseconds",
-        "t": 748.54,
-        "round": 4,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": false,
-        "ms": 12017.2,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12004 milliseconds",
-        "t": 762.56,
-        "round": 5,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "140.82.114.3"
-      },
-      {
-        "ok": false,
-        "ms": 12015.3,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12004 milliseconds",
-        "t": 776.77,
-        "round": 5,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "140.82.114.3"
-      },
-      {
-        "ok": false,
-        "ms": 12015.4,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12003 milliseconds",
-        "t": 790.79,
-        "round": 5,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "140.82.121.3"
-      },
-      {
-        "ok": false,
-        "ms": 12018.4,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12004 milliseconds",
-        "t": 804.81,
-        "round": 5,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "140.82.114.3"
-      },
-      {
-        "ok": false,
-        "ms": 12019.2,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12003 milliseconds",
-        "t": 819.02,
-        "round": 5,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 12013.4,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12001 milliseconds",
-        "t": 833.04,
-        "round": 5,
-        "mode": "direct",
-        "url": "https://github.com/",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 12027.4,
-        "status": 0,
-        "error": "curl: (28) Connection timed out after 12016 milliseconds",
-        "t": 847.06,
-        "round": 5,
-        "mode": "direct",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "140.82.112.3"
-      }
-    ],
-    "hosts": [
-      {
-        "ok": true,
-        "ms": 6589.8,
-        "status": 200,
-        "error": "",
-        "t": 104.22,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 1682.0,
-        "status": 200,
-        "error": "",
-        "t": 107.9,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 3128.5,
-        "status": 200,
-        "error": "",
-        "t": 113.23,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 4854.5,
-        "status": 200,
-        "error": "",
-        "t": 120.09,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 1725.6,
-        "status": 200,
-        "error": "",
-        "t": 123.82,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 1384.8,
-        "status": 200,
-        "error": "",
-        "t": 127.2,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 3201.2,
-        "status": 200,
-        "error": "",
-        "t": 132.4,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 3781.3,
-        "status": 200,
-        "error": "",
-        "t": 138.19,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 1010.7,
-        "status": 200,
-        "error": "",
-        "t": 141.4,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 5706.7,
-        "status": 200,
-        "error": "",
-        "t": 149.11,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 708.2,
-        "status": 200,
-        "error": "",
-        "t": 151.82,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 1525.5,
-        "status": 200,
-        "error": "",
-        "t": 155.35,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 6590.4,
-        "status": 200,
-        "error": "",
-        "t": 163.94,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 2314.2,
-        "status": 200,
-        "error": "",
-        "t": 168.25,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 5538.2,
-        "status": 200,
-        "error": "",
-        "t": 175.99,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 4935.3,
-        "status": 200,
-        "error": "",
-        "t": 182.93,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 3837.4,
-        "status": 200,
-        "error": "",
-        "t": 188.77,
-        "round": 1,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 2474.3,
-        "status": 200,
-        "error": "",
-        "t": 193.24,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 5432.5,
-        "status": 200,
-        "error": "",
-        "t": 200.67,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 6186.0,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was reset",
-        "t": 257.32,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 16.5,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 259.56,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 11.8,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 261.57,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 16.3,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 263.59,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 15.4,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 265.6,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 14.0,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 267.62,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 15.4,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 269.63,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 13.4,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 271.64,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 13.2,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 273.66,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 15.0,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 275.67,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 13.6,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 277.69,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": false,
-        "ms": 15.2,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 279.7,
-        "round": 2,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "57.155.223.240"
-      },
-      {
-        "ok": true,
-        "ms": 5859.5,
-        "status": 200,
-        "error": "",
-        "t": 475.01,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 4178.5,
-        "status": 200,
-        "error": "",
-        "t": 481.19,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2405.4,
-        "status": 200,
-        "error": "",
-        "t": 485.6,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 799.3,
-        "status": 200,
-        "error": "",
-        "t": 488.59,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 996.5,
-        "status": 200,
-        "error": "",
-        "t": 491.58,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 3360.3,
-        "status": 200,
-        "error": "",
-        "t": 496.94,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 1327.9,
-        "status": 200,
-        "error": "",
-        "t": 500.27,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 4404.8,
-        "status": 200,
-        "error": "",
-        "t": 506.68,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 5403.1,
-        "status": 200,
-        "error": "",
-        "t": 514.08,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2170.2,
-        "status": 200,
-        "error": "",
-        "t": 518.25,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2189.3,
-        "status": 200,
-        "error": "",
-        "t": 522.64,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2683.6,
-        "status": 200,
-        "error": "",
-        "t": 527.33,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2545.4,
-        "status": 200,
-        "error": "",
-        "t": 531.87,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2527.0,
-        "status": 200,
-        "error": "",
-        "t": 536.4,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2510.3,
-        "status": 200,
-        "error": "",
-        "t": 540.91,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 5028.8,
-        "status": 200,
-        "error": "",
-        "t": 547.94,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 4973.0,
-        "status": 200,
-        "error": "",
-        "t": 554.91,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 776.2,
-        "status": 200,
-        "error": "",
-        "t": 557.88,
-        "round": 3,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 5460.8,
-        "status": 200,
-        "error": "",
-        "t": 565.34,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 1511.5,
-        "status": 200,
-        "error": "",
-        "t": 568.85,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 1572.6,
-        "status": 200,
-        "error": "",
-        "t": 572.43,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 5107.8,
-        "status": 200,
-        "error": "",
-        "t": 579.54,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 4045.2,
-        "status": 200,
-        "error": "",
-        "t": 585.58,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 2882.9,
-        "status": 200,
-        "error": "",
-        "t": 590.66,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 5445.2,
-        "status": 200,
-        "error": "",
-        "t": 598.1,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 4361.4,
-        "status": 200,
-        "error": "",
-        "t": 604.47,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 1893.3,
-        "status": 200,
-        "error": "",
-        "t": 608.36,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 3233.7,
-        "status": 200,
-        "error": "",
-        "t": 613.6,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 5331.2,
-        "status": 200,
-        "error": "",
-        "t": 620.93,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 1251.2,
-        "status": 200,
-        "error": "",
-        "t": 624.38,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 6678.3,
-        "status": 200,
-        "error": "",
-        "t": 633.05,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 3144.6,
-        "status": 200,
-        "error": "",
-        "t": 638.2,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 1938.0,
-        "status": 200,
-        "error": "",
-        "t": 642.14,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": true,
-        "ms": 5197.8,
-        "status": 200,
-        "error": "",
-        "t": 649.34,
-        "round": 4,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "20.6.7.17"
-      },
-      {
-        "ok": false,
-        "ms": 12.6,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 849.27,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 13.2,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 851.29,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 12.4,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 853.3,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 4187.3,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was reset",
-        "t": 859.49,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 15.2,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 861.5,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 13.9,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 863.52,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 16.2,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 865.53,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 14.0,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 867.55,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 14.8,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 869.56,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 14.7,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 871.58,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 17.5,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 873.6,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 15.2,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 875.61,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 15.2,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 877.63,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 13.9,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 879.84,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 13.2,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 881.85,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 15.5,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 883.87,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 12.5,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 885.88,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 14.2,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 887.9,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 12.6,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 889.91,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 4751.0,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was reset",
-        "t": 896.66,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/zhangst0413/SteamGitHub/tree/develop",
-        "node": "140.82.112.3"
-      },
-      {
-        "ok": false,
-        "ms": 13.0,
-        "status": 0,
-        "error": "curl: (35) Recv failure: Connection was aborted",
-        "t": 898.68,
-        "round": 5,
-        "mode": "hosts",
-        "url": "https://github.com/",
-        "node": "140.82.112.3"
-      }
-    ]
-  }
+  ],
+  "samples": [
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1000,
+      "ok": true,
+      "t": 1.0002218
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 733,
+      "ok": true,
+      "t": 3.7345392
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 660,
+      "ok": true,
+      "t": 6.3966664
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1253,
+      "ok": true,
+      "t": 9.6555556
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 764,
+      "ok": true,
+      "t": 12.4213067
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 649,
+      "ok": true,
+      "t": 15.0745086
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1028,
+      "ok": true,
+      "t": 18.1099728
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 541,
+      "ok": true,
+      "t": 20.6643704
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 665,
+      "ok": true,
+      "t": 23.339552
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 2471,
+      "ok": true,
+      "t": 27.8220042
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 661,
+      "ok": true,
+      "t": 30.4993319
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 728,
+      "ok": true,
+      "t": 33.2416507
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1911,
+      "ok": true,
+      "t": 37.1558018
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 3071,
+      "ok": true,
+      "t": 42.2294537
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 617,
+      "ok": true,
+      "t": 44.8650974
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1606,
+      "ok": true,
+      "t": 48.476259
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 652,
+      "ok": true,
+      "t": 51.1324385
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 876,
+      "ok": true,
+      "t": 54.0225807
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 657,
+      "ok": true,
+      "t": 56.6817892
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 778,
+      "ok": true,
+      "t": 59.4671576
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 553,
+      "ok": true,
+      "t": 62.0337562
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 542,
+      "ok": true,
+      "t": 64.5832056
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 594,
+      "ok": true,
+      "t": 67.1790647
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 642,
+      "ok": true,
+      "t": 69.8273945
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 858,
+      "ok": true,
+      "t": 72.6955998
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 680,
+      "ok": true,
+      "t": 75.386928
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1760,
+      "ok": true,
+      "t": 79.149319
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 777,
+      "ok": true,
+      "t": 81.9367851
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 554,
+      "ok": true,
+      "t": 84.497747
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 634,
+      "ok": true,
+      "t": 87.1359782
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1300,
+      "ok": true,
+      "t": 90.4460336
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1160,
+      "ok": true,
+      "t": 93.6123446
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 316,
+      "ok": true,
+      "t": 95.9318268
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 351,
+      "ok": true,
+      "t": 98.2854144
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 685,
+      "ok": true,
+      "t": 100.9768896
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 2990,
+      "ok": true,
+      "t": 105.9837745
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 767,
+      "ok": true,
+      "t": 108.7557107
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 806,
+      "ok": true,
+      "t": 111.5664757
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 642,
+      "ok": true,
+      "t": 114.2190983
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 541,
+      "ok": true,
+      "t": 116.7668569
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 634,
+      "ok": true,
+      "t": 119.4185238
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 748,
+      "ok": true,
+      "t": 122.1762278
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 624,
+      "ok": true,
+      "t": 124.8017818
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 787,
+      "ok": true,
+      "t": 127.5995669
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 856,
+      "ok": true,
+      "t": 130.4630869
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 886,
+      "ok": true,
+      "t": 133.358763
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 754,
+      "ok": true,
+      "t": 136.121703
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1812,
+      "ok": true,
+      "t": 139.9483457
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 631,
+      "ok": true,
+      "t": 142.5812029
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 635,
+      "ok": true,
+      "t": 145.2253635
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1176,
+      "ok": true,
+      "t": 148.4097888
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 663,
+      "ok": true,
+      "t": 151.0792103
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 822,
+      "ok": true,
+      "t": 153.9076269
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 648,
+      "ok": true,
+      "t": 156.5682011
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 763,
+      "ok": true,
+      "t": 159.3360733
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 544,
+      "ok": true,
+      "t": 161.8911748
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 855,
+      "ok": true,
+      "t": 164.7466732
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 624,
+      "ok": true,
+      "t": 167.3821451
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 886,
+      "ok": true,
+      "t": 170.2709178
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 680,
+      "ok": true,
+      "t": 172.9566203
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1935,
+      "ok": true,
+      "t": 176.8936978
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 667,
+      "ok": true,
+      "t": 179.5732982
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 2008,
+      "ok": true,
+      "t": 183.5856408
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1780,
+      "ok": true,
+      "t": 187.3696399
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1081,
+      "ok": true,
+      "t": 190.4585529
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 880,
+      "ok": true,
+      "t": 193.3405286
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 740,
+      "ok": true,
+      "t": 196.087986
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1245,
+      "ok": true,
+      "t": 199.3339908
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1326,
+      "ok": true,
+      "t": 202.6697091
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 2303,
+      "ok": true,
+      "t": 206.9821852
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 995,
+      "ok": true,
+      "t": 209.9920332
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 566,
+      "ok": true,
+      "t": 212.5624278
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1935,
+      "ok": true,
+      "t": 216.5079703
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 750,
+      "ok": true,
+      "t": 219.2753321
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1104,
+      "ok": true,
+      "t": 222.380779
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 653,
+      "ok": true,
+      "t": 225.0424276
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 724,
+      "ok": true,
+      "t": 227.7833145
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 627,
+      "ok": true,
+      "t": 230.4353651
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 829,
+      "ok": true,
+      "t": 233.2783052
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 845,
+      "ok": true,
+      "t": 236.124465
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 716,
+      "ok": true,
+      "t": 238.8583538
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 738,
+      "ok": true,
+      "t": 241.5998133
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 789,
+      "ok": true,
+      "t": 244.3920068
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 530,
+      "ok": true,
+      "t": 246.9362493
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1311,
+      "ok": true,
+      "t": 250.2591047
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1647,
+      "ok": true,
+      "t": 253.9084886
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 551,
+      "ok": true,
+      "t": 256.4641879
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1984,
+      "ok": true,
+      "t": 260.4531879
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1866,
+      "ok": true,
+      "t": 264.3257031
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1042,
+      "ok": true,
+      "t": 267.381349
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 538,
+      "ok": true,
+      "t": 269.9273243
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 647,
+      "ok": true,
+      "t": 272.5868374
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 822,
+      "ok": true,
+      "t": 275.4186865
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 943,
+      "ok": true,
+      "t": 278.3742907
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 842,
+      "ok": true,
+      "t": 281.2215868
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 656,
+      "ok": true,
+      "t": 283.8896633
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 826,
+      "ok": true,
+      "t": 286.7188377
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 534,
+      "ok": true,
+      "t": 289.2655976
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1779,
+      "ok": true,
+      "t": 293.0607004
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 938,
+      "ok": true,
+      "t": 296.002075
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 528,
+      "ok": true,
+      "t": 298.5438446
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 531,
+      "ok": true,
+      "t": 301.0906658
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1604,
+      "ok": true,
+      "t": 304.711618
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 898,
+      "ok": true,
+      "t": 307.6151219
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 663,
+      "ok": true,
+      "t": 310.2823917
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 768,
+      "ok": true,
+      "t": 313.0649778
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 645,
+      "ok": true,
+      "t": 315.7275745
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 740,
+      "ok": true,
+      "t": 318.4826644
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 742,
+      "ok": true,
+      "t": 321.2407663
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1018,
+      "ok": true,
+      "t": 324.2722069
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 643,
+      "ok": true,
+      "t": 326.9302245
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 781,
+      "ok": true,
+      "t": 329.7140683
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 977,
+      "ok": true,
+      "t": 332.7007648
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 550,
+      "ok": true,
+      "t": 335.2565505
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 703,
+      "ok": true,
+      "t": 337.9714735
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 665,
+      "ok": true,
+      "t": 340.6434332
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1783,
+      "ok": true,
+      "t": 344.43889
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1635,
+      "ok": true,
+      "t": 348.0808536
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1512,
+      "ok": true,
+      "t": 351.6006875
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 532,
+      "ok": true,
+      "t": 354.1489249
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 642,
+      "ok": true,
+      "t": 356.805606
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1141,
+      "ok": true,
+      "t": 359.9543898
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1200,
+      "ok": true,
+      "t": 363.1609938
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 2053,
+      "ok": true,
+      "t": 367.2209302
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1577,
+      "ok": true,
+      "t": 370.8061302
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1788,
+      "ok": true,
+      "t": 374.6102037
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1327,
+      "ok": true,
+      "t": 377.9496931
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1663,
+      "ok": true,
+      "t": 381.6239508
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 858,
+      "ok": true,
+      "t": 384.4930583
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 649,
+      "ok": true,
+      "t": 387.1522678
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 969,
+      "ok": true,
+      "t": 390.1360032
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 535,
+      "ok": true,
+      "t": 392.6861326
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 627,
+      "ok": true,
+      "t": 395.3267276
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1223,
+      "ok": true,
+      "t": 398.5507448
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 3677,
+      "ok": true,
+      "t": 404.2299069
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 649,
+      "ok": true,
+      "t": 406.8947295
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 709,
+      "ok": true,
+      "t": 409.6180193
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1483,
+      "ok": true,
+      "t": 413.104311
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 634,
+      "ok": true,
+      "t": 415.7524917
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1144,
+      "ok": true,
+      "t": 418.9027192
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 812,
+      "ok": true,
+      "t": 421.7189813
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1678,
+      "ok": true,
+      "t": 425.4069109
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 631,
+      "ok": true,
+      "t": 428.0434988
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1692,
+      "ok": true,
+      "t": 431.7424455
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1299,
+      "ok": true,
+      "t": 435.0506747
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 861,
+      "ok": true,
+      "t": 437.9142014
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 904,
+      "ok": true,
+      "t": 440.8281767
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 545,
+      "ok": true,
+      "t": 443.3789615
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1420,
+      "ok": true,
+      "t": 446.8090332
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 783,
+      "ok": true,
+      "t": 449.598976
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1369,
+      "ok": true,
+      "t": 452.9724635
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 770,
+      "ok": true,
+      "t": 455.7466564
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 660,
+      "ok": true,
+      "t": 458.4104834
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 522,
+      "ok": true,
+      "t": 460.9501545
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 2613,
+      "ok": true,
+      "t": 465.5720358
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1176,
+      "ok": true,
+      "t": 468.7644209
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 801,
+      "ok": true,
+      "t": 471.5784348
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 654,
+      "ok": true,
+      "t": 474.248464
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 526,
+      "ok": true,
+      "t": 476.7832364
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1686,
+      "ok": true,
+      "t": 480.4726634
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 766,
+      "ok": true,
+      "t": 483.2454811
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 2210,
+      "ok": true,
+      "t": 487.4592574
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 645,
+      "ok": true,
+      "t": 490.1200778
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1661,
+      "ok": true,
+      "t": 493.7959176
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1755,
+      "ok": true,
+      "t": 497.5526121
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 546,
+      "ok": true,
+      "t": 500.103193
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 727,
+      "ok": true,
+      "t": 502.8337256
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1146,
+      "ok": true,
+      "t": 505.994036
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1579,
+      "ok": true,
+      "t": 509.5858625
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1879,
+      "ok": true,
+      "t": 513.4765754
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 546,
+      "ok": true,
+      "t": 516.0311225
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 651,
+      "ok": true,
+      "t": 518.6968621
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1775,
+      "ok": true,
+      "t": 522.4782128
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1650,
+      "ok": true,
+      "t": 526.1431868
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 2187,
+      "ok": true,
+      "t": 530.3378243
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1192,
+      "ok": true,
+      "t": 533.5391462
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 601,
+      "ok": true,
+      "t": 536.1552694
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 549,
+      "ok": true,
+      "t": 538.712146
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 742,
+      "ok": true,
+      "t": 541.4698482
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 583,
+      "ok": true,
+      "t": 544.0658326
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1374,
+      "ok": true,
+      "t": 547.4495579
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 662,
+      "ok": true,
+      "t": 550.1220134
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 915,
+      "ok": true,
+      "t": 553.0531577
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 564,
+      "ok": true,
+      "t": 555.6315658
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 704,
+      "ok": true,
+      "t": 558.351423
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 963,
+      "ok": true,
+      "t": 561.3228082
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 778,
+      "ok": true,
+      "t": 564.1165482
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 519,
+      "ok": true,
+      "t": 566.6482771
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 771,
+      "ok": true,
+      "t": 569.4359864
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 636,
+      "ok": true,
+      "t": 572.0742019
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 779,
+      "ok": true,
+      "t": 574.8593516
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 597,
+      "ok": true,
+      "t": 577.4677443
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1668,
+      "ok": true,
+      "t": 581.1492812
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1706,
+      "ok": true,
+      "t": 584.8618503
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 3088,
+      "ok": true,
+      "t": 589.9669735
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 634,
+      "ok": true,
+      "t": 592.6057483
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 637,
+      "ok": true,
+      "t": 595.2530269
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 2936,
+      "ok": true,
+      "t": 600.1934915
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 824,
+      "ok": true,
+      "t": 603.0272742
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 4172,
+      "ok": true,
+      "t": 609.208747
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1779,
+      "ok": true,
+      "t": 613.0012761
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 795,
+      "ok": true,
+      "t": 615.8049402
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 681,
+      "ok": true,
+      "t": 618.4919919
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 536,
+      "ok": true,
+      "t": 621.0390786
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1162,
+      "ok": true,
+      "t": 624.2097649
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 695,
+      "ok": true,
+      "t": 626.9143968
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1878,
+      "ok": true,
+      "t": 630.8031703
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1187,
+      "ok": true,
+      "t": 633.9962524
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 864,
+      "ok": true,
+      "t": 636.8657567
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 866,
+      "ok": true,
+      "t": 639.7434302
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 894,
+      "ok": true,
+      "t": 642.643736
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1152,
+      "ok": true,
+      "t": 645.8068961
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 633,
+      "ok": true,
+      "t": 648.4479381
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 554,
+      "ok": true,
+      "t": 651.0136138
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 3531,
+      "ok": true,
+      "t": 656.5527394
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 527,
+      "ok": true,
+      "t": 659.0828054
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1713,
+      "ok": true,
+      "t": 662.7996979
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 769,
+      "ok": true,
+      "t": 665.5768614
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 777,
+      "ok": true,
+      "t": 668.3561047
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 658,
+      "ok": true,
+      "t": 671.0203937
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 710,
+      "ok": true,
+      "t": 673.7439712
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 626,
+      "ok": true,
+      "t": 676.3757935
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1770,
+      "ok": true,
+      "t": 680.1483672
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 806,
+      "ok": true,
+      "t": 682.9595934
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 625,
+      "ok": true,
+      "t": 685.5863112
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 2610,
+      "ok": true,
+      "t": 690.2062684
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 565,
+      "ok": true,
+      "t": 692.7729904
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1659,
+      "ok": true,
+      "t": 696.4355764
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 693,
+      "ok": true,
+      "t": 699.130282
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 745,
+      "ok": true,
+      "t": 701.8763833
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 724,
+      "ok": true,
+      "t": 704.61196
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 654,
+      "ok": true,
+      "t": 707.2688612
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 724,
+      "ok": true,
+      "t": 709.9957533
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 798,
+      "ok": true,
+      "t": 712.8045646
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 757,
+      "ok": true,
+      "t": 715.5786968
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 554,
+      "ok": true,
+      "t": 718.1482985
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1273,
+      "ok": true,
+      "t": 721.4340746
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1495,
+      "ok": true,
+      "t": 724.9446433
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 637,
+      "ok": true,
+      "t": 727.5903291
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1654,
+      "ok": true,
+      "t": 731.2578983
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 762,
+      "ok": true,
+      "t": 734.023786
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 885,
+      "ok": true,
+      "t": 736.9226928
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1262,
+      "ok": true,
+      "t": 740.1938834
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1135,
+      "ok": true,
+      "t": 743.333099
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1404,
+      "ok": true,
+      "t": 746.7404536
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 3135,
+      "ok": true,
+      "t": 751.8841256
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 543,
+      "ok": true,
+      "t": 754.4353364
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 745,
+      "ok": true,
+      "t": 757.194014
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 700,
+      "ok": true,
+      "t": 759.901386
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1753,
+      "ok": true,
+      "t": 763.6564574
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 647,
+      "ok": true,
+      "t": 766.3088045
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 3768,
+      "ok": true,
+      "t": 772.0895576
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 644,
+      "ok": true,
+      "t": 774.744449
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 493,
+      "ok": true,
+      "t": 777.243167
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 649,
+      "ok": true,
+      "t": 779.8999757
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 773,
+      "ok": true,
+      "t": 782.6819971
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 626,
+      "ok": true,
+      "t": 785.3141256
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 738,
+      "ok": true,
+      "t": 788.0669256
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 669,
+      "ok": true,
+      "t": 790.7493365
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 630,
+      "ok": true,
+      "t": 793.3803052
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 608,
+      "ok": true,
+      "t": 795.9938134
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1048,
+      "ok": true,
+      "t": 799.051521
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 1219,
+      "ok": true,
+      "t": 802.2732705
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 639,
+      "ok": true,
+      "t": 804.9139473
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 529,
+      "ok": true,
+      "t": 807.4463523
+    },
+    {
+      "error": "",
+      "mode": "direct",
+      "ms": 785,
+      "ok": true,
+      "t": 810.2375851
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 917,
+      "ok": true,
+      "t": 813.1568193
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 753,
+      "ok": true,
+      "t": 815.9268242
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 617,
+      "ok": true,
+      "t": 818.5581869
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 618,
+      "ok": true,
+      "t": 821.1908132
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1687,
+      "ok": true,
+      "t": 824.8812335
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 2986,
+      "ok": true,
+      "t": 829.8698605
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 660,
+      "ok": true,
+      "t": 832.545713
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1676,
+      "ok": true,
+      "t": 836.234849
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 625,
+      "ok": true,
+      "t": 838.8705535
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 524,
+      "ok": true,
+      "t": 841.399147
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1275,
+      "ok": true,
+      "t": 844.6815528
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 615,
+      "ok": true,
+      "t": 847.3119887
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 661,
+      "ok": true,
+      "t": 849.9881664
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1218,
+      "ok": true,
+      "t": 853.2090923
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 658,
+      "ok": true,
+      "t": 855.8751578
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 651,
+      "ok": true,
+      "t": 858.5303548
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1274,
+      "ok": true,
+      "t": 861.8065306
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1342,
+      "ok": true,
+      "t": 865.1639543
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 969,
+      "ok": true,
+      "t": 868.1409079
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 777,
+      "ok": true,
+      "t": 870.9275999
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 800,
+      "ok": true,
+      "t": 873.7416248
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 654,
+      "ok": true,
+      "t": 876.4018931
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 663,
+      "ok": true,
+      "t": 879.0676802
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 551,
+      "ok": true,
+      "t": 881.6360762
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 535,
+      "ok": true,
+      "t": 884.1836378
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 521,
+      "ok": true,
+      "t": 886.7161917
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 3010,
+      "ok": true,
+      "t": 891.7344863
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 1027,
+      "ok": true,
+      "t": 894.7659874
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 545,
+      "ok": true,
+      "t": 897.3136337
+    },
+    {
+      "error": "",
+      "mode": "hosts",
+      "ms": 547,
+      "ok": true,
+      "t": 899.8625331
+    }
+  ]
 }

@@ -36,14 +36,8 @@ Get-FileHash .\SteamGitHub-Windows-x64-vX.Y.Z.zip -Algorithm SHA256
 ## 从源码运行
 
 ```bash
-uv sync
-uv run python main.py
+cargo build --release
+./target/release/steamgithub.exe --status
 ```
 
-打包源码：
-
-```bash
-uv run python scripts/build.py
-```
-
-产物位于 `dist/SteamGitHub.dist/SteamGitHub.exe`。
+无参数运行进入托盘模式；打包产物位于 `target/release/steamgithub.exe`。
