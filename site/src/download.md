@@ -8,7 +8,7 @@
 - [SHA256 校验文件](https://github.com/zhangst0413/SteamGitHub/releases/latest/download/SteamGitHub-Windows-x64.zip.sha256)
 - [查看全部版本](https://github.com/zhangst0413/SteamGitHub/releases/latest)
 
-以上直链始终指向**最新 Release**，由发布工作流额外生成固定文件名资产。每个版本同时保留带版本号的文件名，例如 `SteamGitHub-Windows-x64-v0.1.2.zip`。
+以上直链始终指向**最新 Release** 中的固定文件名资产。发布工作流每个版本只上传这一份 ZIP 和对应 `.sha256`，版本号可在 Release 标题、正文和包内 `README.txt` 中查看。
 
 ## 运行环境
 

@@ -57,7 +57,7 @@ Windows 构建使用 `build/tray.ico` 作为应用与托盘图标；图标会自
 
 ## 发布
 
-推送 `v` 开头的 tag 会触发 `.github/workflows/release.yml`：自动用 Nuitka 构建 Windows x64 版本，打成 `SteamGitHub-Windows-x64-<tag>.zip`（内含 `.sha256` 校验文件），并上传到 GitHub Release。同时生成固定文件名 `SteamGitHub-Windows-x64.zip` / `.sha256`，供官网 latest 直链使用。
+推送 `v` 开头的 tag 会触发 `.github/workflows/release.yml`：自动用 Nuitka 构建 Windows x64 版本，只上传固定文件名 `SteamGitHub-Windows-x64.zip` 和 `.sha256`，供官网 latest 直链使用。版本号写在 Release 标题、正文和包内 `README.txt`，不再生成重复的版本号 ZIP。
 
 ```bash
 git tag v0.1.3

@@ -74,18 +74,14 @@ jobs:
           Add-Content -Encoding UTF8 $readme "官网：https://zhangst0413.github.io/SteamGitHub/"
           Add-Content -Encoding UTF8 $readme "源码：https://github.com/zhangst0413/SteamGitHub"
 
-          $assetName = "SteamGitHub-Windows-x64-$version.zip"
+          # GitHub 的 /releases/latest/download/<name> 按资产名精确匹配，
+          # 因此只发布固定文件名，避免同一 release 中出现两份相同 ZIP。
+          $assetName = "SteamGitHub-Windows-x64.zip"
           $zipPath = Join-Path $releaseDir $assetName
           Compress-Archive -Path $stage -DestinationPath $zipPath -CompressionLevel Optimal
 
           $hash = (Get-FileHash -Algorithm SHA256 -Path $zipPath).Hash.ToLowerInvariant()
           Set-Content -Encoding UTF8 "$zipPath.sha256" "$hash  $assetName"
-
-          # 固定文件名始终指向最新版，供官网 latest/download 直链使用。
-          $stableName = "SteamGitHub-Windows-x64.zip"
-          $stableZip = Join-Path $releaseDir $stableName
-          Copy-Item -Force $zipPath $stableZip
-          Set-Content -Encoding UTF8 "$stableZip.sha256" "$hash  $stableName"
 
           Add-Content -Path $env:GITHUB_ENV -Value "ASSET=$assetName"
 
@@ -106,7 +102,7 @@ jobs:
           name: SteamGitHub ${{ env.VERSION }}
           body: |
             Windows x64 免安装版，解压后运行 `SteamGitHub.exe`。
-            SHA256 校验文件见下方 `.sha256` 附件。
+            版本：`${{ env.VERSION }}`。SHA256 校验文件见下方 `.sha256` 附件。
           generate_release_notes: true
           prerelease: ${{ contains(env.VERSION, '-') }}
           files: |
