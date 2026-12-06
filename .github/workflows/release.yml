@@ -74,9 +74,9 @@ jobs:
           Add-Content -Encoding UTF8 $readme "官网：https://zhangst0413.github.io/SteamGitHub/"
           Add-Content -Encoding UTF8 $readme "源码：https://github.com/zhangst0413/SteamGitHub"
 
-          # GitHub 的 /releases/latest/download/<name> 按资产名精确匹配，
-          # 因此只发布固定文件名，避免同一 release 中出现两份相同 ZIP。
-          $assetName = "SteamGitHub-Windows-x64.zip"
+          # 每个版本只上传一份带版本号的资产；README/官网链接指向发布页，
+          # 用户在发布页选择对应版本下载，避免同一 release 中出现两份相同 ZIP。
+          $assetName = "SteamGitHub-Windows-x64-$version.zip"
           $zipPath = Join-Path $releaseDir $assetName
           Compress-Archive -Path $stage -DestinationPath $zipPath -CompressionLevel Optimal
 

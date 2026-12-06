@@ -10,7 +10,7 @@ SteamGitHub 通过**临时 hosts 引流**处理 GitHub 主站流量：DoH 获取
 
 ## 快速开始
 
-1. [下载 Windows x64 最新版](https://github.com/zhangst0413/SteamGitHub/releases/latest/download/SteamGitHub-Windows-x64.zip)
+1. [前往最新发布页](https://github.com/zhangst0413/SteamGitHub/releases/latest)下载 Windows x64 ZIP
 2. 解压后运行 `SteamGitHub.exe`
 3. UAC 确认后软件进入系统托盘并自动开启加速；退出请使用托盘菜单「退出并关闭加速」
 

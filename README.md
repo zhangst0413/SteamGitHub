@@ -1,6 +1,6 @@
 # SteamGitHub
 
-免安装、纯托盘的 GitHub 主站加速工具。[下载 Windows x64 最新版](https://github.com/zhangst0413/SteamGitHub/releases/latest/download/SteamGitHub-Windows-x64.zip) ｜ [SHA256](https://github.com/zhangst0413/SteamGitHub/releases/latest/download/SteamGitHub-Windows-x64.zip.sha256) ｜ [官网](https://zhangst0413.github.io/SteamGitHub/)
+免安装、纯托盘的 GitHub 主站加速工具。[下载 Windows x64 最新版](https://github.com/zhangst0413/SteamGitHub/releases/latest) ｜ [官网](https://zhangst0413.github.io/SteamGitHub/)
 
 ## 它解决什么问题
 
@@ -18,7 +18,7 @@ GitHub 主站访问失败，很多时候是 DNS 污染或解析到了不可达�
 
 ## 使用方法
 
-1. 下载并解压 `SteamGitHub-Windows-x64.zip`；
+1. 从[最新发布页](https://github.com/zhangst0413/SteamGitHub/releases/latest)下载 Windows x64 ZIP（文件名带版本号）并解压；
 2. 运行 `SteamGitHub.exe`，在 UAC 弹窗中确认；
 3. 软件不显示窗口，直接进入系统托盘并自动开启加速；
 4. 通过托盘菜单「退出并关闭加速」退出，程序会自动还原 hosts。

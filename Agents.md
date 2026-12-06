@@ -57,7 +57,7 @@ SteamGitHub 加速桌面端：Python 后端 + 系统托盘，无窗口界面、�
   - `uv run python scripts/build.py`
   - Windows 输出：`dist/SteamGitHub.dist/SteamGitHub.exe`
 - 打包脚本只携带 `build/` 图标数据文件，不再包含 `frontend/` 或 pywebview。
-- Release 只生成固定的 `SteamGitHub-Windows-x64.zip` 与 `.sha256`，供官网 latest 直链使用；版本号写在 Release 标题、正文和包内 `README.txt`，不再生成重复的版本号 ZIP。
+- Release 只生成带版本号的 `SteamGitHub-Windows-x64-<version>.zip` 与 `.sha256`；README 和官网只链接到发布页/最新发布页，用户自行点击下载，不在同一 Release 中生成重复 ZIP。
 - Windows 使用 `--windows-console-mode=attach`（托盘模式不弹控制台，CLI 从终端启动时仍可输出）与托盘图标。
 - 打包后 `app/paths.py` 通过 `sys.argv[0]` 定位资源目录。
 
