@@ -1,60 +1,50 @@
 # 工作原理
 
 ```text
-浏览器 / Git
-      │ HTTPS CONNECT github.com:443
+浏览器 / Git / VS Code
+      │ https://github.com:443
       ▼
-本地代理 127.0.0.1:<随机端口>
-      │
-      ├─ GitHub 主站：多 DoH 节点 + TCP/TLS 健康检查 → 逐个尝试健康 IP
-      │
-      └─ 其他域名：系统 DNS 直连，或原 HTTP 上游代理
-      │
+系统 hosts：github.com → 127.0.0.1
       ▼
-TLS 原样透传，证书由浏览器与 GitHub 正常协商
+本机 443 转发器
+      │
+      ├─ 多 DoH + 可信 UDP DNS 解析 GitHub 主站 IP
+      ├─ TCP/TLS 探测并按延迟排序
+      └─ 逐个尝试健康 IP，原样转发 TLS
+      ▼
+GitHub 真实服务器
 ```
 
-## CONNECT 隧道
+## TLS 透传
 
-程序只转发加密字节流：
+程序只做四层转发：
 
-1. 客户端发起 `CONNECT github.com:443`；
-2. 代理按域名选择健康 IP 并建立 TCP 连接；
-3. 返回 `HTTP/1.1 200 Connection Established`；
-4. 双向转发 TLS 字节，不解密、不替换证书。
+1. 客户端按 hosts 解析到 `127.0.0.1:443`；
+2. 转发器从健康候选里选一个 GitHub IP，并建立 TCP 连接；
+3. 双向转发加密字节，不解密、不改写；
+4. 证书由客户端直接与 GitHub 协商，行为与普通 HTTPS 一致。
 
-因此浏览器看到的仍是 `github.com` 的正常证书，Cookie、HTTP/2、Git 协议行为都保持不变。
+## 节点选择为什么不用系统 DNS
 
-## 节点选择为什么优先当前 DNS
+hosts 已经把 `github.com` 指向本机。若再调用系统 DNS，会再次得到 `127.0.0.1` 并形成环路。因此程序只使用 DoH 和可信 UDP DNS，并过滤所有本地、回环和未指定地址。
 
-旧版缓存节点可能过时。即使一个旧 IP 仍返回 200，它的实际链路也可能比当前 DNS/DoH 返回的节点慢。现在的策略是：
+- DoH 解析结果缓存 30 秒，健康候选列表缓存 30 秒；
+- 连接失败或空响应时立即隔离节点并刷新健康列表；
+- Watchdog 只检查并轮换 `github.com`。
 
-- 单个已验证节点在 60 秒内复用，解析结果缓存 30 秒，健康候选列表缓存 10 秒；
-- 过期后并发验证多个 DoH 与系统 DNS 返回的 IP；
-- 当前 DNS 不可用时再验证磁盘缓存和静态 IP；
-- 一个 CONNECT 连接失败时，直接换健康列表里的下一个 IP。
+## hosts 还原
 
-这样既能绕过 DNS 污染，又不会长期锁定慢节点。
+程序用固定标记区管理自己的条目：
 
-## 健康检查
+```text
+# SteamGitHub Start
+127.0.0.1 github.com
+127.0.0.1 www.github.com
+# SteamGitHub End
+```
 
-选点候选必须满足：
-
-- TCP 443 可连接；
-- TLS(SNI) 握手成功。
-
-HTTP 4xx/5xx 不再被误判为节点失效，因为 `api.github.com`、`raw.githubusercontent.com` 等路径返回 403/404 也属于正常响应。Watchdog 检查 `github.com` 时才要求根路径返回 HTTP 2xx/3xx。没有通过 TCP/TLS 检查的 IP 不会交给浏览器，避免 `ERR_EMPTY_RESPONSE`。
-
-## 系统代理恢复
-
-开启前读取并备份：
-
-- `ProxyEnable`
-- `ProxyServer`
-- `AutoConfigURL`
-
-关闭加速或程序退出时按原值恢复。即使开启前已有代理，也会被还原，不会残留配置。
+如果原本存在 GitHub 主站映射，会在退出时按原行写回。不要手动修改标记区内部内容，否则可能影响还原。
 
 ## 边界
 
-代理主要解决 DNS 污染与管理员权限问题。它不会让国际链路变快，也不会改变运营商路由；真正的链路提速仍需优质上游代理/VPN。
+hosts 模式解决 DNS 污染，并让不读取系统代理的程序也走加速通道。它不会让国际链路变快，也不会改变运营商路由；真正的链路提速仍需优质上游代理/VPN。

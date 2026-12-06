@@ -1,12 +1,15 @@
-"""DNS 解析、节点缓存与健康检查。"""
+"""多 DoH 选点、健康候选缓存与失败节点隔离。"""
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import logging
 import os
+import random
 import socket
 import ssl
+import struct
 import sys
 import threading
 import time
@@ -16,23 +19,21 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 LOG = logging.getLogger("steamgithub")
-DOH_ENDPOINTS = (
-    "https://doh.pub/dns-query",
-    "https://dns.alidns.com/resolve",
-    "https://doh.360.cn/resolve",
+DNS_SERVERS = ("223.5.5.5", "119.29.29.29", "114.114.114.114")
+DOH_SERVERS = (
+    ("https://doh.pub/dns-query", 3.0),
+    ("https://dns.alidns.com/resolve", 3.0),
+    ("https://doh.360.cn/resolve", 3.0),
+    ("https://dns.google/resolve", 2.0),
 )
-DOH_FALLBACK = ("https://dns.google/resolve",)
-DOH = DOH_ENDPOINTS[0]
 SSL = ssl.create_default_context()
 CONNECT_TIMEOUT = 2.0
 REQUEST_TIMEOUT = 3.0
 CACHE_LOCK = threading.Lock()
-VALIDATED: dict[str, tuple[str, float]] = {}
-VALID_TTL = 60.0
 FRESH: dict[str, tuple[list[str], float]] = {}
 FRESH_TTL = 30.0
 HEALTHY: dict[str, tuple[list[str], float]] = {}
-HEALTHY_TTL = 10.0
+HEALTHY_TTL = 30.0
 BAD_IPS: dict[str, dict[str, float]] = {}
 BAD_TTL = 10.0
 DOMAIN_LOCKS: dict[str, threading.Lock] = {}
@@ -50,7 +51,6 @@ GITHUB_IPS = (
     "192.30.255.113",
     "20.6.7.17",
 )
-DOMAINS = ("github.com", "www.github.com")
 
 
 def cache_path() -> Path:
@@ -65,37 +65,24 @@ def cache_path() -> Path:
 
 def load_nodes() -> dict[str, str]:
     try:
-        with CACHE_LOCK:
-            data = json.loads(cache_path().read_text("utf-8"))
+        data = json.loads(cache_path().read_text("utf-8"))
         return data if isinstance(data, dict) else {}
     except (OSError, ValueError):
         return {}
 
 
 def save_node(domain: str, addr: str) -> None:
-    with CACHE_LOCK:
-        path = cache_path()
-        data = {}
-        try:
-            data = json.loads(path.read_text("utf-8"))
-        except (OSError, ValueError):
-            pass
+    try:
+        data = load_nodes()
         data[domain] = addr
-        try:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(data), encoding="utf-8")
-        except OSError as exc:
-            LOG.debug("cache save failed: %s", exc)
-
-
-def domain_lock(domain: str) -> threading.Lock:
-    """同一域名只允许一个线程执行健康检查，避免并发重复探测。"""
-    with CACHE_LOCK:
-        return DOMAIN_LOCKS.setdefault(domain, threading.Lock())
+        path = cache_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data), encoding="utf-8")
+    except OSError as exc:
+        LOG.debug("cache save failed: %s", exc)
 
 
 def bad_addrs(domain: str) -> set[str]:
-    """返回短期内连接失败、暂时不应复用的节点。"""
     with CACHE_LOCK:
         marked = BAD_IPS.get(domain, {})
         now = time.monotonic()
@@ -105,141 +92,150 @@ def bad_addrs(domain: str) -> set[str]:
 
 
 def mark_bad(domain: str, addr: str) -> None:
-    """连接失败后立即隔离节点，并清除它的有效缓存。"""
+    """连接失败后隔离节点，并让下次请求重新探测。"""
     if not addr:
         return
     with CACHE_LOCK:
         BAD_IPS.setdefault(domain, {})[addr] = time.monotonic()
-        memo = VALIDATED.get(domain)
-        if memo and memo[0] == addr:
-            VALIDATED.pop(domain, None)
         HEALTHY.pop(domain, None)
 
 
 def invalidate(domain: str) -> None:
-    """节点切换前清除内存中的有效标记和解析结果。"""
+    """Watchdog 轮换时清除所有内存缓存。"""
     with CACHE_LOCK:
-        VALIDATED.pop(domain, None)
         FRESH.pop(domain, None)
         HEALTHY.pop(domain, None)
 
 
-def set_validated(domain: str, addr: str) -> None:
-    with CACHE_LOCK:
-        if addr in BAD_IPS.get(domain, {}):
-            return
-        VALIDATED[domain] = (addr, time.monotonic())
+def is_local(addr: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(addr)
+    except ValueError:
+        return True
+    return ip.is_loopback or ip.is_unspecified or ip.is_link_local
 
 
-def validated_addr(domain: str) -> str:
-    with CACHE_LOCK:
-        memo = VALIDATED.get(domain)
-    if memo and time.monotonic() - memo[1] < VALID_TTL:
-        return memo[0]
-    return ""
-
-
-def resolve(domain: str, typ: str) -> list[str]:
-    """从多个 DoH 端点汇总记录，任一端点可用即可。"""
+def resolve(domain: str) -> list[str]:
+    """从多个 DoH 端点汇总 A 记录，任一端点可用即可。"""
     result: list[str] = []
-    seen: set[str] = set()
-    for base in DOH_ENDPOINTS:
-        url = f"{base}?{urlencode({'name': domain, 'type': typ})}"
+    for base, timeout in DOH_SERVERS:
+        url = f"{base}?{urlencode({'name': domain, 'type': 'A'})}"
         try:
-            with urlopen(url, timeout=3) as response:
+            with urlopen(url, timeout=timeout) as response:
                 answers = json.load(response).get("Answer", [])
         except (OSError, ValueError, KeyError, TypeError) as exc:
-            LOG.debug("DoH %s %s failed: %s", base, domain, exc)
+            LOG.debug("DoH %s failed: %s", base, exc)
             continue
-        want = 28 if typ == "AAAA" else 1
         for answer in answers:
             addr = answer.get("data")
-            if answer.get("type") == want and addr and addr not in seen:
-                seen.add(addr)
+            if answer.get("type") == 1 and addr and addr not in result:
                 result.append(addr)
         if len(result) >= 2:
             break
-    if not result:
-        for base in DOH_FALLBACK:
-            url = f"{base}?{urlencode({'name': domain, 'type': typ})}"
-            try:
-                with urlopen(url, timeout=2) as response:
-                    answers = json.load(response).get("Answer", [])
-            except (OSError, ValueError, KeyError, TypeError) as exc:
-                LOG.debug("DoH fallback %s %s failed: %s", base, domain, exc)
-                continue
-            want = 28 if typ == "AAAA" else 1
-            for answer in answers:
-                addr = answer.get("data")
-                if answer.get("type") == want and addr and addr not in seen:
-                    seen.add(addr)
-                    result.append(addr)
-            if result:
-                break
     return result
 
 
-def system_ips(domain: str) -> list[str]:
+def _dns_packet(domain: str) -> tuple[int, bytes]:
+    query_id = random.randrange(65536)
+    question = (
+        b"".join(
+            bytes([len(part)]) + part.encode() for part in domain.rstrip(".").split(".")
+        )
+        + b"\0"
+    )
+    packet = struct.pack(">HHHHHH", query_id, 0x0100, 1, 0, 0, 0)
+    return query_id, packet + question + struct.pack(">HH", 1, 1)
+
+
+def _skip_name(data: bytes, pos: int) -> int:
+    while True:
+        length = data[pos]
+        if length == 0:
+            return pos + 1
+        if length & 0xC0:
+            return pos + 2
+        pos += 1 + length
+
+
+def udp_resolve(domain: str) -> list[str]:
+    """直接向可信 DNS 查询 A 记录，绕开被 hosts 改写的系统解析器。"""
+    query_id, packet = _dns_packet(domain)
+    result: list[str] = []
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    sock.settimeout(2)
     try:
-        infos = socket.getaddrinfo(domain, 443, socket.AF_INET, socket.SOCK_STREAM)
-    except OSError as exc:
-        LOG.debug("system DNS %s failed: %s", domain, exc)
-        return []
-    return list(dict.fromkeys(str(info[4][0]) for info in infos))
+        for server in DNS_SERVERS:
+            try:
+                sock.sendto(packet, (server, 53))
+                data, _ = sock.recvfrom(4096)
+            except OSError as exc:
+                LOG.debug("DNS %s failed: %s", server, exc)
+                continue
+            if len(data) < 12 or struct.unpack(">H", data[:2])[0] != query_id:
+                continue
+            count = struct.unpack(">H", data[6:8])[0]
+            pos = _skip_name(data, 12) + 4
+            for _ in range(count):
+                pos = _skip_name(data, pos)
+                if pos + 10 > len(data):
+                    break
+                typ, _, _, length = struct.unpack(">HHIH", data[pos : pos + 10])
+                pos += 10
+                address = data[pos : pos + length]
+                pos += length
+                if typ == 1 and length == 4:
+                    addr = socket.inet_ntoa(address)
+                    if addr not in result:
+                        result.append(addr)
+            if len(result) >= 2:
+                break
+    finally:
+        sock.close()
+    return result
 
 
 def fresh_addrs(domain: str) -> list[str]:
-    """短时间内复用解析结果，避免每次 CONNECT 都重新查询 DoH。"""
+    """DoH + 可信 UDP DNS；不使用系统解析器，避免解析回本机。"""
     with CACHE_LOCK:
         memo = FRESH.get(domain)
     if memo and time.monotonic() - memo[1] < FRESH_TTL:
         return list(memo[0])
-    addrs: list[str] = []
     try:
-        addrs += resolve(domain, "A")
+        addrs = resolve(domain)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         LOG.debug("DoH %s failed: %s", domain, exc)
-    addrs += system_ips(domain)
-    unique = list(dict.fromkeys(addr for addr in addrs if addr))
+        addrs = []
+    try:
+        addrs += udp_resolve(domain)
+    except OSError as exc:
+        LOG.debug("UDP DNS %s failed: %s", domain, exc)
+    unique = list(dict.fromkeys(addr for addr in addrs if not is_local(addr)))
     with CACHE_LOCK:
         FRESH[domain] = (unique, time.monotonic())
     return unique
 
 
 def select_candidates(domain: str, exclude: str = "") -> list[str]:
-    """按优先级返回去重后的候选节点：有效缓存 → 当前 DNS → 磁盘缓存 → 静态 IP。"""
+    """有效节点 → DoH → 磁盘缓存 → 静态 IP。"""
     bad = bad_addrs(domain)
-    seen: set[str] = set()
     result: list[str] = []
 
     def add(addr: str) -> None:
-        if addr and addr != exclude and addr not in bad and addr not in seen:
-            seen.add(addr)
+        if addr and addr != exclude and addr not in bad and addr not in result:
             result.append(addr)
 
-    add(validated_addr(domain))
     for addr in fresh_addrs(domain):
         add(addr)
-    add(load_nodes().get(domain, ""))
+    cached = load_nodes().get(domain, "")
+    if not is_local(cached):
+        add(cached)
     for addr in GITHUB_IPS:
         add(addr)
     return result
 
 
-def tls_ok(addr: str, host: str) -> bool:
-    """TCP + TLS(SNI) 探测；HTTP 状态码由真实请求决定，不作为节点健康标准。"""
-    try:
-        with (
-            socket.create_connection((addr, 443), timeout=CONNECT_TIMEOUT) as sock,
-            SSL.wrap_socket(sock, server_hostname=host),
-        ):
-            return True
-    except (OSError, ValueError):
-        return False
-
-
 def http_status(addr: str, host: str) -> str:
-    """返回一次 TCP + TLS(SNI) + HTTP 请求的状态行，失败返回空字符串。"""
+    """一次 TCP + TLS(SNI) + HTTP 请求的状态行；失败返回空串。"""
     try:
         with (
             socket.create_connection((addr, 443), timeout=CONNECT_TIMEOUT) as sock,
@@ -254,44 +250,26 @@ def http_status(addr: str, host: str) -> str:
         return ""
 
 
-def reachable(addr: str, host: str, success_only: bool = False) -> bool:
-    """完整检查：TCP + TLS(SNI) + HTTP 响应；4xx/5xx 也证明节点可达。"""
-    parts = http_status(addr, host).split()
-    if len(parts) < 2 or not parts[0].startswith("HTTP/1."):
-        return False
-    try:
-        status = int(parts[1])
-    except ValueError:
-        return False
-    return 100 <= status < 600 and (not success_only or 200 <= status < 400)
+def _status_code(line: str) -> int:
+    parts = line.split()
+    if len(parts) < 2 or not parts[0].startswith("HTTP/1.") or not parts[1].isdigit():
+        return 0
+    return int(parts[1])
 
 
 def http_ok(addr: str, host: str) -> bool:
-    """Watchdog 使用的严格状态检查。"""
-    return reachable(addr, host, success_only=True)
+    """Watchdog 使用的严格检查。"""
+    code = _status_code(http_status(addr, host))
+    return 200 <= code < 400
 
 
-def first_reachable(addrs: list[str], host: str) -> str:
-    """并发探测并返回最快通过 TLS 检查的节点。"""
-    if not addrs:
-        return ""
-    with ThreadPoolExecutor(max_workers=min(8, len(addrs))) as pool:
-        tasks = {pool.submit(tls_ok, addr, host): addr for addr in addrs}
-        for future in as_completed(tasks):
-            addr = tasks[future]
-            try:
-                ok = future.result()
-            except OSError:
-                ok = False
-            if ok:
-                for task in tasks:
-                    task.cancel()
-                return addr
-    return ""
+def probe_ok(addr: str, host: str) -> bool:
+    """HTTP 探测；4xx/5xx 也证明节点可达。"""
+    return 100 <= _status_code(http_status(addr, host)) < 600
 
 
 def healthy_candidates(domain: str, exclude: str = "") -> list[str]:
-    """返回短期内通过 TLS 检查的全部候选，供连接失败时逐个回退。"""
+    """返回健康候选列表，供连接失败时逐个回退。"""
     with CACHE_LOCK:
         memo = HEALTHY.get(domain)
     if memo and time.monotonic() - memo[1] < HEALTHY_TTL:
@@ -301,7 +279,7 @@ def healthy_candidates(domain: str, exclude: str = "") -> list[str]:
     healthy: list[str] = []
     if addrs:
         with ThreadPoolExecutor(max_workers=min(8, len(addrs))) as pool:
-            tasks = {pool.submit(tls_ok, addr, domain): addr for addr in addrs}
+            tasks = {pool.submit(probe_ok, addr, domain): addr for addr in addrs}
             for future in as_completed(tasks):
                 addr = tasks[future]
                 try:
@@ -310,35 +288,31 @@ def healthy_candidates(domain: str, exclude: str = "") -> list[str]:
                     ok = False
                 if ok:
                     healthy.append(addr)
+                    if len(healthy) >= 3:
+                        for task in tasks:
+                            task.cancel()
+                        break
     with CACHE_LOCK:
         HEALTHY[domain] = (healthy, time.monotonic())
     return healthy
 
 
-def select(domain: str, exclude: str = "") -> str:
-    """从健康候选中选出第一个节点，并保留其余节点用于回退。"""
-    addrs = healthy_candidates(domain, exclude)
-    if not addrs:
-        return ""
-    save_node(domain, addrs[0])
-    set_validated(domain, addrs[0])
-    return addrs[0]
-
-
 def ip(domain: str, exclude: str = "") -> str:
-    """同一域名串行选点，避免多线程重复探测与缓存互相覆盖。"""
-    with domain_lock(domain):
-        return select(domain, exclude)
+    """选择首个健康节点；同一域名串行避免重复探测。"""
+    with DOMAIN_LOCKS.setdefault(domain, threading.Lock()):
+        addrs = healthy_candidates(domain, exclude)
+        if not addrs:
+            return ""
+        save_node(domain, addrs[0])
+        return addrs[0]
 
 
 def test() -> None:
     host = "github.com"
     for addr in healthy_candidates(host):
         line = http_status(addr, host)
-        parts = line.split()
-        if len(parts) >= 2 and parts[0].startswith("HTTP/1."):
+        if _status_code(line):
             save_node(host, addr)
-            set_validated(host, addr)
             print(f"{host} -> {addr}: {line}")
             return
     raise RuntimeError("DNS 解析/健康检查失败：github.com 无可用节点")

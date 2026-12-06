@@ -2,31 +2,32 @@
 
 ## 项目概述
 
-SteamGitHub 加速桌面端：Python 后端 + 系统托盘，无窗口界面、无前端、无 Node.js。当前实现为**本地代理模式**，不需要管理员权限。目标是极简、高效；代码按职责拆分在 `app/` 包中。
+SteamGitHub 加速桌面端：Python 后端 + 系统托盘，无窗口界面、无前端、无 Node.js。当前实现为**hosts 加速模式**：通过管理员权限临时写入 hosts，把 GitHub 主站引流到本机 443 端口；参考 SteamTools 的 hosts 方案，但不做 TLS 中间人和根证书安装。目标是极简、高效；代码按职责拆分在 `app/` 包中。
 
 ## 目录
 
 - `main.py`：3 行入口启动器，不包含业务逻辑。
-- `app/dns.py`：节点缓存（`%LOCALAPPDATA%/steamgithub/nodes.json`）、多 DoH A 解析、系统 DNS 与静态 GitHub IPv4 兜底、TCP/TLS 健康候选列表、逐 IP 回退、失败节点短期隔离、按域名串行选点、`test()`。
-- `app/proxy.py`：本地 HTTP CONNECT 代理；只加速 `github.com` / `www.github.com`，其他域名直连或走原上游代理；对健康候选逐个尝试连接。
-- `app/system_proxy.py`：Windows HKCU 用户级代理设置、原配置备份与恢复；无需管理员。
-- `app/watchdog.py`：加速开启后 2 秒复查、启动 3 秒后首查，之后每 20 秒检查一次；不可达时只轮换故障域名，切换后 5 秒复查，无备用节点时 30 秒退避。
-- `app/tray.py`：纯托盘入口；启动即开启加速，退出托盘时先停止 watchdog 与代理再恢复系统代理。
+- `app/dns.py`：节点缓存（`%LOCALAPPDATA%/steamgithub/nodes.json`）、多 DoH + 可信 UDP DNS 解析、静态 GitHub IPv4 兜底、健康候选列表、逐 IP 回退、失败节点短期隔离、`test()`。
+- `app/hosts.py`：标记式 hosts 写入与还原，只管理 `github.com` / `www.github.com`，保留用户原有映射。
+- `app/forwarder.py`：监听 `127.0.0.1:443`，按健康候选逐个连接 GitHub IP 并原样转发 TLS 字节。
+- `app/service.py`：统一的加速启动/停止流程，供托盘和 `--serve` 复用。
+- `app/watchdog.py`：启动 3 秒后首查，之后每 20 秒检查一次；不可达时轮换节点，切换后 5 秒复查，无备用节点时 30 秒退避。
+- `app/tray.py`：纯托盘入口；启动即提权、绑定 443、写 hosts 并启动 watchdog；退出时先还原 hosts 再停止服务。
 - `app/cli.py`：CLI 分发；托盘依赖延迟导入。
 - `app/paths.py`：源码与 Nuitka 打包后的资源路径解析。
 - `scripts/build.py`：Nuitka 打包脚本。
-- `scripts/test_report.py`：生成测试报告、指标图与原始数据。
-- `reports/`：`TEST_REPORT.md`、`metrics.png`、`raw.json`。
+- `scripts/compare_hosts.py`：对比直连与 hosts 引流效果。
+- `reports/`：`HOSTS_COMPARISON.md`、`hosts_comparison_raw.json`。
 - `book.toml`、`site/src/`：mdBook 官网源码；`.github/workflows/deploy.yml` 发布到 GitHub Pages。
 
 ## 核心功能
 
-- 代理模式：点击开启后监听随机本地端口，写入当前用户系统代理；关闭或退出时恢复原配置。
-- GitHub 主站：`github.com` / `www.github.com` 通过多 DoH/缓存/静态 IP 选择节点，用 CONNECT 隧道透传 TLS，证书不受影响；其余 GitHub 域名不特殊处理。
-- 非目标域名：直连系统 DNS，或沿用开启前已存在的 HTTP 上游代理。
-- 节点选择：内存有效节点（60 秒）→ DoH（`doh.pub`、`dns.alidns.com`、`doh.360.cn`，失败再试 `dns.google`）+ 系统 DNS（缓存 30 秒）→ 磁盘缓存 → 静态 GitHub IPv4；候选做 TCP + TLS(SNI) 并发验证，健康列表缓存 10 秒。同一个 CONNECT 按健康列表逐个尝试，前一个连接失败立即换下一个节点；全部失败才返回 502，绝不把未验证 IP 交给浏览器。磁盘缓存不直接锁定旧 IP；连接失败或 CONNECT 空响应的节点隔离 10 秒，仅健康探测失败不做长期隔离。Watchdog 只检查并轮换 `github.com`。
-- 健康检查：选点只看 TCP/TLS 是否成功，HTTP 4xx/5xx 不再误判为节点失效；Watchdog 仍对 `github.com` 做严格 HTTP 2xx/3xx 检查。已弃用 AAAA，避免浏览器 IPv6 路径异常。
-- CLI：`--status`、`--test`、`--serve`。`--serve` 阻塞运行代理，Ctrl+C 停止并恢复配置。
+- hosts 模式：非管理员启动会 UAC 提权；管理员进程监听 `127.0.0.1:443`，再用标记区把 `github.com` / `www.github.com` 指向 `127.0.0.1`。退出时还原 hosts，不影响其他域名。
+- GitHub 主站：本机 443 收到连接后，用多 DoH + 可信 UDP DNS/缓存/静态 IP 选择节点，原样转发 TLS 字节，证书由浏览器与 GitHub 正常协商，程序不做中间人解密。
+- DNS 安全：hosts 模式下禁用系统 DNS 和所有本地/回环地址，避免把加速域名再次解析回本机形成环路。
+- 节点选择：DoH（`doh.pub`、`dns.alidns.com`、`doh.360.cn`，失败再试 `dns.google`）+ 可信 UDP DNS（`223.5.5.5`、`119.29.29.29`、`114.114.114.114`），缓存 30 秒 → 磁盘缓存 → 静态 GitHub IPv4；候选做 TCP + TLS/HTTP 响应探测，按响应延迟排序，健康列表缓存 30 秒。连接失败或转发空响应时立即隔离节点并换下一个；Watchdog 只检查并轮换 `github.com`。
+- 健康检查：选点接受任意 HTTP 状态码作为可达证明，4xx/5xx 不再误判；Watchdog 仍对 `github.com` 做严格 HTTP 2xx/3xx 检查。已弃用 AAAA。
+- CLI：`--status`、`--test`、`--serve`。`--serve` 阻塞运行 hosts 加速，Ctrl+C 停止并还原 hosts。
 - 托盘：启动软件即开启加速，托盘菜单提供状态和退出，不显示窗口。
 
 ## 开发约定
@@ -44,11 +45,11 @@ SteamGitHub 加速桌面端：Python 后端 + 系统托盘，无窗口界面、�
   - `uv run python main.py --test`
 - 保持 CLI/代理模式只加载标准库；托盘依赖只在 `app/cli.py` 的无参分支中导入。
 - 不要重新引入 Go/Wails 文件或依赖；前端也不要恢复 `wailsjs` 绑定。
-- 不要重新引入管理员提权逻辑、hosts 写入逻辑或 `--apply` / `--restore` CLI。
-- Windows 代理配置只写 HKCU；必须备份并恢复 `ProxyEnable`、`ProxyServer`、`AutoConfigURL`。
+- hosts 写入只允许带标记区，必须保存用户原有映射并在退出时还原；不得把静态 GitHub IP 直接写进 hosts。
+- 提权仅通过 `ShellExecuteW(runas)` 启动自身并带 `--elevated`，避免重复弹 UAC。
 - 所有运行时 `subprocess.run`（若新增）必须显式传 `stdin=subprocess.DEVNULL`，避免无控制台时 `[WinError 6] 句柄无效`。
-- 托盘退出必须先停止 watchdog 和代理，再调用 `icon.stop()`，保证系统代理恢复。
-- PowerShell/注册表相关改动不能要求 UAC；本项目的核心卖点就是免管理员。
+- 托盘退出必须先还原 hosts、停止 watchdog 和 443 服务，再调用 `icon.stop()`。
+- 不做 TLS 中间人、不安装根证书；hosts 只负责引流，TLS 字节原样透传。
 
 ## 打包约定
 
@@ -62,9 +63,9 @@ SteamGitHub 加速桌面端：Python 后端 + 系统托盘，无窗口界面、�
 
 ## 关于加速边界
 
-- 代理模式主要解决 DNS 污染和 hosts 权限问题，不改善国际链路质量。
-- 真正提速需要上游优质代理/VPN；当前实现会把用户原有 HTTP 上游代理用于非 GitHub 流量，GitHub 流量仍走 DoH 节点直连。
-- 若用户原有代理是 SOCKS，当前实现会忽略它；需要支持时应新增 SOCKS 上游转发。
+- hosts 模式主要解决 DNS 污染，并让不读取系统代理的程序（如 Git/VS Code）也走加速通道。
+- 本地转发和 TLS 探测会增加一次握手开销，可用性通常更好但单次延迟不一定低于直连。
+- 真正提速需要上游优质代理/VPN；当前实现不会把 GitHub 流量交给上游代理。
 
 ## 常用命令
 
@@ -80,5 +81,5 @@ uv run python main.py --status
 uv run python main.py --test
 
 uv run python scripts/build.py
-uv run python scripts/test_report.py
+uv run python scripts/compare_hosts.py
 ```
