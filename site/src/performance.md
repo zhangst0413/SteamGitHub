@@ -2,21 +2,30 @@
 
 > 网络环境会显著影响结果。下列数值用于展示测试方法和量级，不代表所有地区/运营商的固定表现。
 
-## hosts 引流对比
+## 连续 15 分钟对比
 
-数据来自 `scripts/compare_hosts.py`：5 轮交替，每模式约 3 分钟，每 2 秒请求一次。hosts 模式用 `curl --resolve github.com:443:127.0.0.1` 模拟 hosts 引流，不修改系统 hosts；TLS 仍端到端保留。
-
-最近一次结果：
+数据来自 `scripts/compare_hosts.py`：总时长 15 分钟，5 轮交替，每模式约 7.5 分钟，每 2 秒请求一次。hosts 模式用 `curl --resolve github.com:443:127.0.0.1` 模拟 hosts 引流，不修改系统 hosts；TLS 仍端到端保留。
 
 | 指标 | 真实直连 | hosts 引流 |
 |---|---:|---:|
-| 成功率 | 41 / 41（100%） | 37 / 37（100%） |
-| 成功请求平均延迟 | 2691 ms | 3088 ms |
-| P95 延迟 | 5176 ms | 6604 ms |
+| 成功 / 总数 | 36 / 84 | 53 / 86 |
+| 可用率 | 42.9% | 61.6% |
+| 成功请求平均延迟 | 3300 ms | 3389 ms |
+| P95 延迟 | 6949 ms | 5860 ms |
+| 最长连续失败 | 35 次 | 21 次 |
+| 节点切换 | - | 2 次 |
 
-此前网络较好时，直连与 hosts 引流也都达到 100% 成功，hosts 的平均延迟约为直连的 1.4 倍。
+在网络较差的这轮测试中，hosts 引流可用率更高，连续失败更短，延迟与直连接近。此前网络较好时，两者都达到 100% 成功。
 
-结论：hosts 引流在可用性上持平或更好，能避免 DNS 污染导致的连接失败；但每次请求多了一次本地连接和节点探测开销，平均延迟通常高于直连约 1.4～1.5 倍。它不会改善国际链路质量。
+## 内存占用
+
+内存为测试进程（含转发器与 Watchdog）的采样值：
+
+| 指标 | 工作集 MB | 私有字节 MB |
+|---|---:|---:|
+| 启动前 | 27.0 | 15.8 |
+| 平均 | 31.1 | 18.0 |
+| 峰值 | 32.2 | 19.4 |
 
 ## 与 SteamTools hosts 加速的差异
 
@@ -38,12 +47,12 @@ SteamGitHub 更轻，不安装根证书，也不解密 HTTPS；代价是缺少 S
 
 完整报告与逐次原始数据位于仓库 `reports/`：
 
-- `HOSTS_COMPARISON.md`：hosts 引流对比
-- `hosts_comparison_raw.json`：逐次原始数据
+- `HOSTS_COMPARISON.md`：15 分钟 hosts 引流对比
+- `hosts_comparison_raw.json`：逐次请求、失败类型和内存采样
 
 复现：
 
 ```bash
 uv sync
-uv run python scripts/compare_hosts.py --duration 180 --interval 2 --rounds 5
+uv run python scripts/compare_hosts.py
 ```
