@@ -10,10 +10,10 @@ from app.proxy import ProxyServer
 from app.system_proxy import SystemProxy
 
 
-def gui_main() -> None:
-    from app.gui import gui  # 延迟导入 GUI 依赖，CLI 只加载标准库。
+def tray_main() -> None:
+    from app.tray import tray  # 延迟导入托盘依赖，CLI 只加载标准库。
 
-    gui()
+    tray()
 
 
 def serve() -> int:
@@ -31,7 +31,7 @@ def serve() -> int:
 
 def main() -> int:
     if len(sys.argv) <= 1:
-        gui_main()
+        tray_main()
         return 0
 
     action = sys.argv[1]

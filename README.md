@@ -2,7 +2,7 @@
 
 官网：<https://zhangst0413.github.io/SteamGitHub/> ｜ [下载 Windows x64 最新版](https://github.com/zhangst0413/SteamGitHub/releases/latest/download/SteamGitHub-Windows-x64.zip)
 
-极简桌面端：Python 后端 + pywebview + 原生 HTML/CSS/JavaScript 前端，通过本地代理实现 GitHub 加速，**不需要管理员权限**。深色界面，文字与按钮居中显示，只有「开启 / 关闭加速」一个操作。窗口固定大小、不可最大化；点击关闭按钮只会隐藏到系统托盘，需通过托盘菜单「退出」真正关闭软件。前端不依赖 Node.js 或任何前端框架，也不需要构建步骤。
+极简桌面端：Python 后端 + 系统托盘，没有窗口界面，通过本地代理实现 GitHub 加速，**不需要管理员权限**。启动软件后直接进入托盘并自动开启加速；从托盘菜单退出时会先停止代理并恢复原系统代理配置。不依赖 Node.js、前端框架或 WebView2。
 
 ## 目录
 
@@ -11,11 +11,9 @@
 - `app/proxy.py`：本地 HTTP CONNECT 代理；只加速 `github.com` / `www.github.com`，其他域名直连或走原上游代理。
 - `app/system_proxy.py`：当前用户级代理配置与退出恢复，无需管理员。
 - `app/watchdog.py`：加速开启后 2 秒复查、启动后 3 秒首次检查、之后每 20 秒检查；异常时只切换故障域名。
-- `app/api.py`：暴露给 pywebview 前端的 API。
-- `app/gui.py`：pywebview 窗口与系统托盘。
+- `app/tray.py`：纯托盘入口，启动即开启加速，退出时自动关闭并恢复代理。
 - `app/cli.py`：CLI 分发。
 - `app/paths.py`：源码与打包后的路径解析。
-- `frontend/`：原生前端，通过 `window.pywebview.api` 调用后端。
 - `scripts/build.py`：Nuitka 打包脚本。
 - `scripts/test_report.py`：生成测试报告与指标汇总图。
 - `reports/`：测试报告、原始数据和指标图。
@@ -24,9 +22,9 @@
 
 ## 工作原理
 
-点击「开启加速」后：
+启动软件后：
 
-1. 在本机启动一个随机端口的 HTTP 代理；
+1. 进程启动后在本机启动一个随机端口的 HTTP 代理；
 2. 将当前用户的系统代理设置为 `127.0.0.1:<随机端口>`；
 3. 浏览器/Git 等流量进入本地代理；
 4. GitHub 主站走多 DoH 解析出的可用 IP，连不上时逐个尝试备用节点；其他域名保持直连或沿用原代理；
@@ -53,7 +51,7 @@ uv run python main.py
 uv run python scripts/build.py
 ```
 
-Windows 构建会禁用控制台窗口并使用 `build/tray.ico` 作为应用图标；前端页面与图标会自动复制到输出目录。
+Windows 构建使用 `build/tray.ico` 作为应用与托盘图标；图标会自动复制到输出目录。
 
 ## 发布
 
@@ -74,7 +72,7 @@ uv run python main.py --test      # 测试 github.com 连通性
 uv run python main.py --serve     # 仅启动代理（Ctrl+C 停止并恢复配置）
 ```
 
-未带参数启动 GUI。
+未带参数启动托盘模式并自动开启加速。
 
 ## 测试报告
 

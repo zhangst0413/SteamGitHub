@@ -12,9 +12,9 @@ SteamGitHub 通过**本地 HTTP CONNECT 代理**处理 GitHub 流量：DoH 获�
 
 1. [下载 Windows x64 最新版](https://github.com/zhangst0413/SteamGitHub/releases/latest/download/SteamGitHub-Windows-x64.zip)
 2. 解压后运行 `SteamGitHub.exe`
-3. 点击「开启加速」；退出请使用系统托盘菜单「退出」
+3. 软件直接进入系统托盘并自动开启加速；退出请使用托盘菜单「退出并关闭加速」
 
-> 需要 Windows 10/11 自带的 WebView2。只需当前用户权限，不会弹出 UAC。
+> 不需要 WebView2 或管理员权限，不会弹出 UAC。
 
 ## 为什么选择它
 
@@ -22,7 +22,7 @@ SteamGitHub 通过**本地 HTTP CONNECT 代理**处理 GitHub 流量：DoH 获�
 - **自动选点**：内存缓存 → 当前 DoH/系统 DNS → 磁盘缓存 → 静态 IP，健康检查通过才使用。
 - **故障自愈**：连接失败的节点短期隔离，Watchdog 周期复查并轮换。
 - **可恢复**：开启前备份 `ProxyEnable`、`ProxyServer`、`AutoConfigURL`，关闭或退出时恢复。
-- **极简界面**：只有一个开关；关闭窗口隐藏到托盘，托盘菜单退出。
+- **纯托盘模式**：没有窗口界面；启动即加速，退出即恢复。
 
 [查看功能特性](./features.md) · [查看性能数据](./performance.md) · [下载最新版](./download.md)
 

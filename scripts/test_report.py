@@ -485,7 +485,7 @@ def draw_chart(data: dict) -> Path:
         "内存占用（MB）",
         [
             (
-                "GUI 空闲",
+                "托盘进程空闲",
                 gui_mem.get("working_mb", 0),
                 f"{gui_mem.get('working_mb', 'N/A')} MB",
             ),
@@ -622,7 +622,7 @@ def write_report(data: dict, chart: Path) -> Path:
         "",
         "| 项目 | 结果 | 说明 |",
         "|---|---|---|",
-        "| GUI 启动 | 通过 | 无 UAC 弹窗，窗口前台显示 |",
+        "| 托盘启动 | 通过 | 无 UAC 弹窗，启动即自动开启加速 |",
         "| 代理开关 | 通过 | 随机端口监听，退出恢复原代理配置 |",
         f"| GitHub HTTPS（代理） | {'通过' if stability['success'] else '失败'} | 持续测试 {stability['success']}/{stability['total']} 返回 200 |",
         f"| GitHub HTTPS（真实直连） | {'通过' if direct_stability['success'] else '失败'} | 持续测试 {direct_stability['success']}/{direct_stability['total']} 返回 200 |",
@@ -644,8 +644,8 @@ def write_report(data: dict, chart: Path) -> Path:
         "",
         "| 资源/操作 | 数值 |",
         "|---|---:|",
-        f"| GUI 空闲内存（工作集） | {data['gui_memory'].get('working_mb', 'N/A')} MB |",
-        f"| GUI 空闲私有字节 | {data['gui_memory'].get('private_mb', 'N/A')} MB |",
+        f"| 托盘进程空闲内存（工作集） | {data['gui_memory'].get('working_mb', 'N/A')} MB |",
+        f"| 托盘进程空闲私有字节 | {data['gui_memory'].get('private_mb', 'N/A')} MB |",
         f"| 代理进程内存（工作集） | {data['proxy_memory'].get('working_mb', 'N/A')} MB |",
         f"| DNS 选点平均 | {data['dns']['avg_ms']} ms |",
         f"| 节点切换耗时 | {data['rotation']['ms']} ms |",

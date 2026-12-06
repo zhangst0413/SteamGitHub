@@ -10,7 +10,6 @@ requires-python = ">=3.13"
 dependencies = [
     "pillow>=13.0.0",
     "pystray>=0.19.5",
-    "pywebview>=6.2.1",
 ]
 
 [[tool.uv.index]]

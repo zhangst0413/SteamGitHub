@@ -13,7 +13,7 @@
 ## 运行环境
 
 - Windows 10 / 11 x64
-- WebView2（Windows 11 通常已内置；Windows 10 可能需要安装 Evergreen Runtime）
+- 不需要 WebView2
 - 不需要管理员权限
 - 不需要 Node.js、Python 或其他运行时
 
@@ -21,8 +21,8 @@
 
 1. 下载并解压 `SteamGitHub-Windows-x64.zip`；
 2. 运行目录中的 `SteamGitHub.exe`；
-3. 点击「开启加速」；
-4. 退出时请使用系统托盘菜单「退出」，不要只点窗口关闭按钮。
+3. 软件直接进入系统托盘并自动开启加速；
+4. 退出时请使用托盘菜单「退出并关闭加速」，程序会自动停止代理并恢复原配置。
 
 ## 校验下载包
 

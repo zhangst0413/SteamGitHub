@@ -24,7 +24,6 @@ def main() -> None:
         "--include-package=app",
         "--include-package=pystray",
         "--include-package=PIL",
-        f"--include-data-dir={ROOT / 'frontend'}=frontend",
         f"--include-data-files={ROOT / 'build' / 'tray.ico'}=build/tray.ico",
         f"--include-data-files={ROOT / 'build' / 'appicon.png'}=build/appicon.png",
     ]
